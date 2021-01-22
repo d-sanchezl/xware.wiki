@@ -36,4 +36,4 @@ Raspberry Pi OS (previously Raspbian) is a debian-based Linux installation made 
 
 <p align="center"> <img src="img/vmware-partitioning.png" width="50%" heigth="50%"> </p>
 
-6. The OS will begin installing on the virtual machine.
+6. The OS will begin installing on the virtual machine. If prompted to install the *GRUB bootloader*, accept. Then, select */dev/sda* as the GRUB install location. The system will ask for a reboot, after which Raspberry Pi OS will be ready to use in the virtual machine.
