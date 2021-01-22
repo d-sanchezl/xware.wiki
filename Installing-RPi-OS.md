@@ -26,7 +26,7 @@ Raspberry Pi OS (previously Raspbian) is a debian-based Linux installation made 
 
 3. Create a new virtual machine with the .ISO file you downloaded mounted. If prompted, indicate that you are installing a *Linux Debian 10* operating system. If asked to allocate a given amount of system memory, XWare has been tested to run on as little as _2GB of RAM_ and _8 GB of storage_. A virtual machine in VMWare might look like this:
 
-<p align="center"> <img src="img/vmware-setup.png" width="50%" heigth="50%"> </p>
+<p align="center"> <img src="img/vmware-setup.png" width="40%" heigth="40%"> </p>
 
 4. Select the *Graphic Install* option using the arrow keys and Return key. After that, use a mouse and keyboard to go through the installation process.
 
