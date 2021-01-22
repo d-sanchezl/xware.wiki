@@ -2,7 +2,7 @@ Many flavors of Linux exist, and even more different devices can have Linux inst
 
 Raspberry Pi OS (previously Raspbian) is a debian-based Linux installation made specifically for Raspberry Pi devices. Using a Raspberry Pi or any other low cost computer currently requires a monitor and a mouse to operate XWare.
 
-## Raspberry Pi
+# Raspberry Pi
 
 1. Download the ‘Raspberry Pi OS (32-bit) with desktop’ image from https://www.raspberrypi.org/downloads/raspberry-pi-os/
 
@@ -16,7 +16,7 @@ Raspberry Pi OS (previously Raspbian) is a debian-based Linux installation made 
 
 5. Make sure to properly setup an Ethernet or WiFi internet connection, as this will be required for data transmission and for installing the necessary packages.
 
-## Virtual Machine
+# Virtual Machine
 
 1. Download the ‘Debian Buster with Raspberry Pi Desktop’ image from https://www.raspberrypi.org/downloads/raspberry-pi-desktop/
 
