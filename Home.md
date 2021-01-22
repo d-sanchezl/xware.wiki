@@ -6,8 +6,8 @@ Welcome to the XWare wiki!
 
 XWare operates on a Linux environment. Guides to install Raspberry Pi OS (a flavor of Linux) are included here:
 
-[[Linux on a Raspberry Pi|Installing-RPi-OS#raspberry-pi-os]]\
-[[Linux on a Virtual Machine|Installing-RPi-OS#virtual-machine]] (under construction)
+[[Linux on a Raspberry Pi|Installing-RPi-OS#raspberry-pi]]\
+[[Linux on a Virtual Machine|Installing-RPi-OS#virtual-machine]]
 
 To start using XWare, please first install the following packages to your Linux-based clients:
 
