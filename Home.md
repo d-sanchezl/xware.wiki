@@ -21,7 +21,7 @@ MQTT installation (under construction)\
 Java 1.8<sup>1</sup> installation (under construction)\
 OM2M installation (under construction)
 
-<sup>1</sup> Note that Oracle Java 1.8 is required; OpenJDK or later versions or Java are unsupported.
+<sup>1</sup> Note that Oracle Java 1.8 is required; OpenJDK or later versions of Java are unsupported.
 
 # Tutorials
 
