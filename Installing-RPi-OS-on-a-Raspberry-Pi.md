@@ -5,6 +5,9 @@ Many flavors of Linux exist, and even more different devices can have Linux inst
 Raspberry Pi OS (previously Raspbian) is a debian-based Linux installation made specifically for Raspberry Pi devices. Using a Raspberry Pi or any other low cost computer currently requires a monitor and a mouse to operate XWare.
 
 1. Download the ‘Raspberry Pi OS (32-bit) with desktop’ image from https://www.raspberrypi.org/downloads/raspberry-pi-os/
+
+<img src="img/rpi-os-image.png" width="100%" heigth="100%">
+
 2. Extract the downloaded ZIP, and use _Balena Etcher_ or other burner software to write the resulting image to a Micro SD card: https://www.balena.io/etcher/
 3. Insert the SD card in a Raspberry Pi, connect a monitor and turn it on.
 4. Boot up the Raspberry Pi or the Virtual Machine and follow the screen prompts to finalize the installation of Raspberry OS. Note that a real Raspberry will require an HDMI monitor and keyboard/mouse for the initial setup.
