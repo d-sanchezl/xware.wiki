@@ -46,4 +46,4 @@ mosquitto_pub -h localhost -t "TestTopic/SubTopic" -m "This is a message"
 
 3. If MQTT was installed correctly, messages sent by the *publisher* should reach the *subscriber*:
 
-<p align="center"> <img src="img/mqtt-local-test.png" width="40%" heigth="40%"> </p>
+<p align="center"> <img src="img/mqtt-local-test.png" width="60%" heigth="60%"> </p>
