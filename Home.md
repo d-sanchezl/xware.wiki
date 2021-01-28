@@ -13,11 +13,11 @@ To start using XWare, please first install the following packages to your Linux-
 
 ### Gateway device
 
-MQTT installation guide (under construction)
+[[MQTT installation guide|Installing-MQTT-on-Linux]]
 
 ### Server device
 
-MQTT installation (under construction)\
+[[MQTT installation guide|Installing-MQTT-on-Linux]] (same as above)\
 Java 1.8<sup>1</sup> installation (under construction)\
 OM2M installation (under construction)
 
