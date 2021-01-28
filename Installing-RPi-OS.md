@@ -9,12 +9,28 @@ Raspberry Pi OS (previously Raspbian) is a debian-based Linux installation made 
 <p align="center"> <img src="img/rpi-os-image.png" width="50%" heigth="50%"> </p>
 
 2. Extract the downloaded ZIP, and use _Balena Etcher_ or other burner software to write the resulting image to a Micro SD card: https://www.balena.io/etcher/
+
 3. Insert the SD card in a Raspberry Pi, connect a monitor and turn it on.
+
 4. Boot up the Raspberry Pi or the Virtual Machine and follow the screen prompts to finalize the installation of Raspberry OS. Note that a real Raspberry will require an HDMI monitor and keyboard/mouse for the initial setup.
 
 <p align="center"> <img src="img/rpi-os-welcome.png" width="50%" heigth="50%"> </p>
 
 5. Make sure to properly setup an Ethernet or WiFi internet connection, as this will be required for data transmission and for installing the necessary packages.
+
+6. After setup is complete, make sure to update the list of packages and package sources in the Raspberry. To perform many operations in Linux, the *terminal* is needed. Open a terminal window by clicking on this icon in the taskbar: 
+
+<p align="center"> <img src="img/rpios-cmd.png" width="40%" heigth="40%"> </p>
+
+Then, type and execute the following command to update package lists:
+
+```
+sudo apt-get update
+```
+This will make sure that you are able to download any required packages in the future. Optionally, you can also update all currently installed packages to their latest version - this is optional and might take a few minutes:
+```
+sudo apt-get upgrade
+```
 
 # Virtual Machine
 
@@ -37,3 +53,5 @@ Raspberry Pi OS (previously Raspbian) is a debian-based Linux installation made 
 <p align="center"> <img src="img/vmware-partitioning.png" width="50%" heigth="50%"> </p>
 
 6. The OS will begin installing on the virtual machine. If prompted to install the *GRUB bootloader*, accept. Then, select */dev/sda* as the GRUB install location. The system will ask for a reboot, after which Raspberry Pi OS will be ready to use in the virtual machine.
+
+7. Update the package lists in Linux by following the last step of the previous section, executing *sudo apt-get update* in a terminal window.
