@@ -54,4 +54,24 @@ sudo apt-get upgrade
 
 6. The OS will begin installing on the virtual machine. If prompted to install the *GRUB bootloader*, accept. Then, select */dev/sda* as the GRUB install location. The system will ask for a reboot, after which Raspberry Pi OS will be ready to use in the virtual machine.
 
-7. Update the package lists in Linux by following the last step of the previous section, executing *sudo apt-get update* in a terminal window.
+7. After setup is complete, make sure to update the list of packages and package sources in the Raspberry. To perform many operations in Linux, the *terminal* is needed. Open a terminal window by clicking on this icon in the taskbar: 
+
+<p align="center"> <img src="img/rpios-cmd.png" width="40%" heigth="40%"> </p>
+
+Then, type and execute the following command to update package lists:
+
+```
+sudo apt-get update
+```
+This will make sure that you are able to download any required packages in the future. Optionally, you can also update all currently installed packages to their latest version - this is optional and might take a few minutes:
+```
+sudo apt-get upgrade
+```
+
+8. *For VMWare users:* Virtual machine software usually includes an optional installer to better integrate the client (virtual Linux) and the host (most likely Windows or Mac OS). In the case of VMWare, *VMWare Tools* allows a user to share the copy/paste functionality between client and host. To install VMWare Tools, run the following command in the terminal:
+
+```
+sudo apt-get open-vm-tools-desktop
+```
+
+9. Shut down and then turn on the Linux virtual machine. Copy/paste functionality and window resolution scaling should now be enabled.
