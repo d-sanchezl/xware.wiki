@@ -18,4 +18,32 @@ sudo systemctl enable mosquitto
 
 # Verification
 
-(Under construction)
+To verify that MQTT was installed correctly, two clients can be executed on a single Raspberry, which in turn also holds the broker.
+
+1 - First, open a terminal window that will act as a '**subscriber**' client. The standard syntax for 'subbing' to a topic is:
+
+```
+mosquitto_sub -h [address] -t [topic name in ""]
+```
+
+Where -h indicates the broker to which the client is connecting, 'address' stands for the IP address of the server machine ('localhost' can be used to refer to this same machine), -t indicates the Topic, and the topic name is written in quotes. Type and execute this example into the terminal:
+
+```
+mosquitto_sub -h localhost -t "TestTopic/SubTopic"
+```
+
+2. Open a second terminal that will act as the '**publisher**' client. The syntax for publishing a message to a given topic is:
+
+```
+mosquitto_pub -h [address] -t [topic name in ""] -m [message in ""]
+```
+
+Here, the ‘mosquitto_pub’ command is used instead, and a message is added with -m. Type and execute this example into the terminal:
+
+```
+mosquitto_pub -h localhost -t "TestTopic/SubTopic" -m "This is a message"
+```
+
+3. If MQTT was installed correctly, messages sent by the *publisher* should reach the *subscriber*:
+
+<p align="center"> <img src="img/mqtt-local-test.png" width="40%" heigth="40%"> </p>
