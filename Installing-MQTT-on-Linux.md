@@ -32,7 +32,7 @@ Where -h indicates the broker to which the client is connecting, 'address' stand
 mosquitto_sub -h localhost -t "TestTopic/SubTopic"
 ```
 
-2. Open a second terminal that will act as the '**publisher**' client. The syntax for publishing a message to a given topic is:
+2 - Open a second terminal that will act as the '**publisher**' client. The syntax for publishing a message to a given topic is:
 
 ```
 mosquitto_pub -h [address] -t [topic name in ""] -m [message in ""]
@@ -44,6 +44,6 @@ Here, the ‘mosquitto_pub’ command is used instead, and a message is added wi
 mosquitto_pub -h localhost -t "TestTopic/SubTopic" -m "This is a message"
 ```
 
-3. If MQTT was installed correctly, messages sent by the *publisher* should reach the *subscriber*. In the following image, the lower window is used to send messages as the publisher, while the upper window receives said messages as the subscriber:
+3 - If MQTT was installed correctly, messages sent by the *publisher* should reach the *subscriber*. In the following image, the lower window is used to send messages as the publisher, while the upper window receives said messages as the subscriber:
 
 <p align="center"> <img src="img/mqtt-local-test.png" width="100%" heigth="100%"> </p>
