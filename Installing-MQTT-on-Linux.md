@@ -44,6 +44,6 @@ Here, the ‘mosquitto_pub’ command is used instead, and a message is added wi
 mosquitto_pub -h localhost -t "TestTopic/SubTopic" -m "This is a message"
 ```
 
-3. If MQTT was installed correctly, messages sent by the *publisher* should reach the *subscriber*:
+3. If MQTT was installed correctly, messages sent by the *publisher* should reach the *subscriber*. In the following image, the lower window is used to send messages as the publisher, while the upper window receives said messages as the subscriber:
 
-<p align="center"> <img src="img/mqtt-local-test.png" width="90%" heigth="90%"> </p>
+<p align="center"> <img src="img/mqtt-local-test.png" width="100%" heigth="100%"> </p>
