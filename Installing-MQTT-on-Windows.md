@@ -1,5 +1,7 @@
 # Installation
 
+Note: this MQTT for Windows guide was heavily based on [this guide](http://www.steves-internet-guide.com/install-mosquitto-broker/) and this guide.
+
 1. Head to [Mosquitto's downloads page](https://mosquitto.org/download/) and download the binary installer that suits your system - most likely the 64-bit build.
 
 <p align="center"> <img src="img/windows-mqtt-download.png" width="55%" heigth="55%"> </p>
@@ -19,7 +21,7 @@
 
 <p align="center"> <img src="img/windows-openssl-download.png" width="40%" heigth="40%"> </p>
 
-6. With OpenSSL installed, head to its installation directory and copy the following files to the Mosquitto installation folder:
+6. With OpenSSL installed, head to its installation directory and into the 'bin' subfolder, and copy the following files to the Mosquitto installation folder:
 
 ```libssl-1_1.dll, libcrypto-1_1.dll or libssl-1_1-x64.dll, libcrypto-1_1-x64.dll```
 
@@ -76,4 +78,14 @@ mosquitto_pub -h localhost -t "TestTopic/SubTopic" -m "This is a message"
 * the lower left window receives said messages as the subscriber
 
 <p align="center"> <img src="img/windows-mqtt-local-test.png" width="70%" heigth="70%"> </p>
-<p align="center"> (right clock and open in new tab to enlarge) </p>
+<p align="center"> (right click and open in new tab to enlarge) </p>
+
+# Installation (contd.)
+
+By default, MQTT on Windows can only communicate locally. For it to communicate to other devices (such as a Raspberry Pi client), a *listener* must be configured. Go to the mosquitto install directory and make a backup of the 'mosquitto.conf' file. Then, open the original mosquitto.conf file in a notepad program and delete all of its contents. Finally, copy the following lines into the notepad, save and close:
+
+```
+(lines)
+```
+
+(Under Construction)
