@@ -21,7 +21,7 @@ The Gateway only requires the user to install the MQTT broker and client functio
 
 The server needs both the MQTT functionality along with OM2M functionality, which itself requires Java. Since the server would conventionally be installed in either Linux or Windows, guides for both OS's are provided:
 
-[[MQTT for Linux|Installing-MQTT-on-Linux]]  (for Windows) (under construction)\
+[[MQTT for Linux|Installing-MQTT-on-Linux]] ([[for Windows|Installing-MQTT-on-Windows]])\
 Java 1.8<sup>1</sup> for Linux (for Windows) (under construction)\
 OM2M installation for Linux (for Windows) (under construction)
 
