@@ -25,7 +25,7 @@ Using MQTT with Python (under construction)
 
 ### XWare Requirements
 
-Besides MQTT, XWare has other dependencies that must be installed on the Server device. This includes OM2M functionality, which itself requires Java.
+Besides MQTT and Python, XWare has other dependencies that must be installed on the Server device. This includes OM2M functionality, which itself requires Java.
 
 Java 1.8<sup>1</sup> for Linux (for Windows) (under construction)\
 OM2M installation for Linux (for Windows) (under construction)
