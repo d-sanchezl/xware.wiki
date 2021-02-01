@@ -114,13 +114,13 @@ message = 'This message was sent from python!'
 client.publish(mqttTopic,message)
 ```
 
-You can test it by subscribing to the "PythonTest" topic in a command window, then copying it into Thonny and running it:
+You can test it by subscribing to the "PythonTest" topic in a command window, then copying this code into Thonny and running it:
 
 ```
 mosquitto_sub -h localhost -t "PythonTest"
 ```
 <p align="center"> <img src="img/thonny-pub.png" width="40%" heigth="40%"> </p>
 
-## Python for both pub and sub
+## Python for both Pub and Sub
 
-Now that the pub and sub codes have been tested separately, you may run both to test a python-only use case of MQTT. To do this, run each of these scripts in a different machine and ensure that the message published by one is received by the other.
+Now that the publisher and subscriber codes have been tested separately, you may run both to test a python-only use case of MQTT. To do this, run each of these scripts in a different machine and ensure that the message published by one is received by the other.
