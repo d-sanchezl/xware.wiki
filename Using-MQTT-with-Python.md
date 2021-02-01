@@ -30,6 +30,97 @@ Regardless of which IDE you choose, you will have to configure it to use the Pyt
 <p align="center"> <img src="img/thonny-step1.png" width="55%" heigth="55%"> </p>
 <p align="center"> <img src="img/thonny-step2.png" width="55%" heigth="55%"> </p>
 
+
 # Using MQTT with Python
 
-(under construcxtion)
+The following is only compulsory if you plan on writing your own code, but it might be a good exercise even if yopu only intend to deploy XWare without making any miodifications to it. Note that the following example code was made based on [this resource](http://www.steves-internet-guide.com/publishing-messages-mqtt-client/).
+
+## Making a subscriber client
+
+The following code creates a client and subscribes it to a given topic, using Python:
+
+```python
+# Import MQTT library
+import paho.mqtt.client as mqtt
+
+# Define topic to subscribe to
+mqttTopic = 'PythonTest'
+
+# Define IP address
+ipAddress = 'localhost'
+
+# Actions to perform when the client connects to the server
+def on_connect(client, userdata, flags, rc):
+    # Store the topic to connect to in the userdata variable
+    print('Client is now connected!')
+    client.subscribe(userdata)
+    
+# Actions to perform qhen a message is received
+def on_message(client, userdata, msg):
+    print('A new message is here!')
+    print('Message: ' + str(msg.payload, 'utf-8'))
+
+# Start the client with a predefined topic
+client = mqtt.Client(userdata = mqttTopic)
+
+# Assign the 'on_connect' and 'on_message' actions to the client
+client.on_connect = on_connect
+client.on_message = on_message
+
+# Connect to the server and subscribe
+client.connect(ipAddress)
+client.loop_forever()
+```
+
+You can test it by copying it into Thonny and running it, then publishing a message to the specified topic using the terminal / command prompt method:
+
+```
+mosquitto_pub -h localhost -t "PythonTest" -m "This message is a python test"
+```
+<p align="center"> <img src="img/thonny-sub.png" width="40%" heigth="40%"> </p>
+
+
+
+## Making a publisher client
+
+The following code creates a client and puibnlishes a message to a given topic, using Python:
+
+```python
+# Import MQTT library
+import paho.mqtt.client as mqtt
+
+# Define topic to subscribe to
+mqttTopic = 'PythonTest'
+
+# Define IP address
+ipAddress = 'localhost'
+
+# Actions to perform when the client publishes a message
+def on_publish(client, userdata, result):
+    # Store the topic to connect to in the userdata variable
+    print('A message was published!')
+
+# Start the client with a predefined topic
+client = mqtt.Client(userdata = mqttTopic)
+
+# Assign the 'on_publish' action to the client
+client.on_publish = on_publish
+
+# Connect to the server
+client.connect(ipAddress)
+
+# Pub a message
+message = 'This message was sent from python!'
+client.publish(mqttTopic,message)
+```
+
+You can test it by subscribing to the "PythonTest" topic in a command window, then copying it into Thonny and running it:
+
+```
+mosquitto_sub -h localhost -t "PythonTest"
+```
+<p align="center"> <img src="img/thonny-pub.png" width="40%" heigth="40%"> </p>
+
+## Python for both pub and sub
+
+Now that the pub and sub codes have been tested separately, you may run both to test a python-only use case of MQTT. To do this, run each of these scripts in a different machine and ensure that the message published by one is received by the other.
