@@ -53,7 +53,7 @@ To verify that MQTT was installed correctly, two clients can be executed on a si
 mosquitto_sub -h [address] -t [topic name in ""]
 ```
 
-Where -h indicates the broker to which the client is connecting, 'address' stands for the IP address of the server machine ('localhost' can be used to refer to this same machine), -t indicates the Topic, and the topic name is written in quotes. Type and execute this example into the terminal:
+* Where -h indicates the broker to which the client is connecting, 'address' stands for the IP address of the server machine ('localhost' can be used to refer to this same machine), -t indicates the Topic, and the topic name is written in quotes. Type and execute this example into the terminal:
 
 ```
 mosquitto_sub -h localhost -t "TestTopic/SubTopic"
@@ -65,7 +65,7 @@ mosquitto_sub -h localhost -t "TestTopic/SubTopic"
 mosquitto_pub -h [address] -t [topic name in ""] -m [message in ""]
 ```
 
-Here, the ‘mosquitto_pub’ command is used instead, and a message is added with -m. Type and execute this example into the terminal:
+* Here, the ‘mosquitto_pub’ command is used instead, and a message is added with -m. Type and execute this example into the terminal:
 
 ```
 mosquitto_pub -h localhost -t "TestTopic/SubTopic" -m "This is a message"
@@ -82,10 +82,20 @@ mosquitto_pub -h localhost -t "TestTopic/SubTopic" -m "This is a message"
 
 # Installation (contd.)
 
-By default, MQTT on Windows can only communicate locally. For it to communicate to other devices (such as a Raspberry Pi client), a *listener* must be configured. Go to the mosquitto install directory and make a backup of the 'mosquitto.conf' file. Then, open the original mosquitto.conf file in a notepad program and delete all of its contents. Finally, copy the following lines into the notepad, save and close:
+By default, MQTT on Windows can only communicate locally. For it to communicate to other devices (such as a Raspberry Pi client), a *listener* must be configured.
+
+1. Create a new notepad file and write the following contents on it:
 
 ```
-(lines)
+# Config file for mosquitto
+# Plain MQTT protocol
+listener 1883
 ```
+
+2. We will now save this file to the "default" Command Prompt location so it is always visible to Mosquitto. Open a new command prompt window, and see what the default folder is:
+
+<p align="center"> <img src="img/windows-default.png" width="40%" heigth="40%"> </p>
+
+* In this case, the default cmd location is "C:\Users\User". Save this notepad file in this location and name it *mosquitto.conf*. Make sure it is saved as *mosquitto.conf* rather than *mosquitto.conf.txt*. If you use the default Windows Notepad, make sure to change the Type option from ```Text document (\*.txt)``` to ```All files (\*.\*)```.
 
 (Under Construction)
