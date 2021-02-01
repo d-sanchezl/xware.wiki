@@ -79,7 +79,7 @@ mosquitto_pub -h localhost -t "PythonTest" -m "This message is a python test"
 ```
 <p align="center"> <img src="img/thonny-sub.png" width="40%" heigth="40%"> </p>
 
-
+Note how this subscriber client keeps running permanently thanks to the ```client.loop_forever()``` line, unlike the following publisher client which sends a message and then terminates.
 
 ## Making a publisher client
 
@@ -121,6 +121,10 @@ mosquitto_sub -h localhost -t "PythonTest"
 ```
 <p align="center"> <img src="img/thonny-pub.png" width="60%" heigth="60%"> </p>
 
+Note how this publisher client does not include the ```client.loop_forever()``` line, meaning that it terminates as soon as it sends a message. If the client must send multiple messages in a cycle before terminating, a structure such as a ```for``` or a ```while``` would be needed.
+
 ## Python for both Pub and Sub
 
 Now that the publisher and subscriber codes have been tested separately, you may run both to test a python-only use case of MQTT. To do this, run each of these scripts in a different machine and ensure that the message published by one is received by the other.
+
+If you do not require the full MQTT+OM2M functionality, but would instead prefer to create your own MQTT python code, you may stop here. The following tutorials (as per the order in the wiki Home) are focused on XWare-specific requirements and deployment.
