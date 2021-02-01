@@ -15,7 +15,7 @@ You must install python on Windows by downloading it from [the official website]
 
 Verify that Python was correctly installed by typing ```python``` on a command window, making sure this starts a python session (noted by the ```>>>```):
 
-<p align="center"> <img src="img/python-install.png" width="60%" heigth="60%"> </p>
+<p align="center"> <img src="img/python-install.png" width="70%" heigth="70%"> </p>
 
 To install the MQTT python library, you may use the following command in a (different) command prompt window:
 
@@ -119,7 +119,7 @@ You can test it by subscribing to the "PythonTest" topic in a command window, th
 ```
 mosquitto_sub -h localhost -t "PythonTest"
 ```
-<p align="center"> <img src="img/thonny-pub.png" width="40%" heigth="40%"> </p>
+<p align="center"> <img src="img/thonny-pub.png" width="60%" heigth="60%"> </p>
 
 ## Python for both Pub and Sub
 
