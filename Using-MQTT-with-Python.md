@@ -83,7 +83,7 @@ Note how this subscriber client keeps running permanently thanks to the ```clien
 
 ## Making a publisher client
 
-The following code creates a client and puibnlishes a message to a given topic, using Python:
+The following code creates a client and publishes a message to a given topic, using Python:
 
 ```python
 # Import MQTT library
