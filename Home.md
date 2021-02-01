@@ -21,7 +21,7 @@ Enabling MQTT functionality to a point where a user might use their own python c
 
 [[MQTT for Linux|Installing-MQTT-on-Linux]] ([[instructions for Windows|Installing-MQTT-on-Windows]])\
 [[Testing MQTT comunication|Testing-MQTT-between-multiple-devices]]\
-Using MQTT with Python (under construction)
+[[Using MQTT with Python|Using-MQTT-with-Python]]
 
 ### XWare Requirements
 
