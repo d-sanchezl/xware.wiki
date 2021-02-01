@@ -1,6 +1,6 @@
 Once MQTT has been installed in at least two devices, cross-device communications can be tested. This test is very important, as it will allow a user to know if any XWare or otherwise MQTT errors come from an error in utilization or an underlying networking issue.
 
-The next section details testing between two physical devices (e.g. two Raspberry Pi's, one Raspberry and one Windows). If you wish to use a connection between a virtual Raspberry client and its Windows/Linux host, [enable bridge networking in your virtual machine](#placeholder).
+The next section details testing between two physical devices (e.g. two Raspberry Pi's, one Raspberry and one Windows). If you wish to use a connection between a virtual Raspberry client and its Windows/Linux host, [enable bridge networking in your virtual machine](#between-a-vm-and-its-host).
 
 # Between two physical devices
 
@@ -48,4 +48,4 @@ While running your Raspberry virtual machine, click on Player -> Manage -> Virtu
 
 You can find a guide on the also popular VirtualBox [here](https://www.nakivo.com/blog/virtualbox-network-setting-guide/) - simply select the "Beridged" option.
 
-After this connection is established, follow the same steps as for two physical devices, found [above](#placeholder).
+After this connection is established, follow the same steps as for two physical devices, found [above](#between-two-physical-devices).
