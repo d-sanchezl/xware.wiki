@@ -1,4 +1,4 @@
-Whether you want to write your own code for MQTT communication or if you wish to deploy XWare, Python and some specific libraries need to be installed.
+Whether you want to write your own code for MQTT communication or if you wish to deploy XWare, Python and some specific libraries need to be installed. If you have already isntalled Python and the MQTT Python library, head to [the usage guide below](#using-mqtt-with.-python).
 
 # Python on Linux
 
@@ -24,6 +24,11 @@ pip3 install paho-mqtt
 ```
 
 As for an IDE, you may also use a Windows version of [Thonny](https://thonny.org/), or you can use a more full-fledged IDE like [Spyder](https://github.com/spyder-ide/spyder), [Atom](https://atom.io/) or [Visual Studio Code](https://code.visualstudio.com/).
+
+Regardless of which IDE you choose, you will have to configure it to use the Python you installed as the default interpreter. In the case of Thonny, open the program and click on Run -> Select interpreter... -> Alternative Python 3 interpreter. Then select ```python.exe``` in the Python installation directory.
+
+<p align="center"> <img src="img/thonny-step1.png" width="55%" heigth="55%"> </p>
+<p align="center"> <img src="img/thonny-step2.png" width="55%" heigth="55%"> </p>
 
 # Using MQTT with Python
 
