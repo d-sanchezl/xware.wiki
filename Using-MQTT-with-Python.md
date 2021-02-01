@@ -7,6 +7,7 @@ Python 3 comes installed by default on Raspberry Pi OS. To install the MQTT pyth
 ```
 pip3 install paho-mqtt
 ```
+For coding purposes, you may use the built-in 'Thonny' IDE (Integrated Development Environment) that is preinstalled in Raspberry Pi OS, althought any python-compatible IDE will work.
 
 # Python on Windows
 
@@ -15,3 +16,15 @@ You must install python on Windows by downloading it from [the official website]
 Verify that Python was correctly installed by typing ```python``` on a command window, making sure this starts a python session (noted by the ```>>>```):
 
 <p align="center"> <img src="img/python-install.png" width="50%" heigth="50%"> </p>
+
+To install the MQTT python library, you may use the following command in a (different) command propmt window:
+
+```
+pip3 install paho-mqtt
+```
+
+As for an IDE, you may also use a Windows version of [Thonny](https://thonny.org/), or you can use a more full-fledged IDE like [Spyder](https://github.com/spyder-ide/spyder), [Atom](https://atom.io/) or [Visual Studio Code](https://code.visualstudio.com/)
+
+# Using MQTT with Python
+
+(under construcxtion)
