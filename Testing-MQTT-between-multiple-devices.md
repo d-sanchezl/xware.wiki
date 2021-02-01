@@ -13,7 +13,7 @@ This next section details testing between two physical devices (e.g. two Raspber
 ```
 mosquitto_sub -h [IPADRESS] -t "Test"
 ```
-<p align="center"> <img src="img/crossdevice-sub.png" width="55%" heigth="55%"> </p>
+<p align="center"> <img src="img/crossdevice-sub.png" width="70%" heigth="70%"> </p>
 
 * In the [IPADRESS] field, type the IP address of the device where the server is located. On Linux, verify this IP address by hovering your mouse cursor over the Networks icon in the top-right corner of the screen, or by typing ```ifconfig``` on a terminal. On Windows, use ```ipconfig``` on a different command prompt window.
 
@@ -24,10 +24,10 @@ mosquitto_sub -h [IPADRESS] -t "Test"
 ```
 mosquitto_pub -h [IPADRESS] -t "Test" -m "This message comes from another device"
 ```
-<p align="center"> <img src="img/crossdevice-pub.png" width="55%" heigth="55%"> </p>
+<p align="center"> <img src="img/crossdevice-pub.png" width="70%" heigth="70%"> </p>
 
 4. If the subscribed device receives the message, cross-device communication has been successfully tested. Otherwise, try these troubleshooting steps:
-<p align="center"> <img src="img/crossdevice-success.png" width="55%" heigth="55%"> </p>
+<p align="center"> <img src="img/crossdevice-success.png" width="70%" heigth="70%"> </p>
 
 ## Troubleshooting
 
@@ -36,3 +36,8 @@ mosquitto_pub -h [IPADRESS] -t "Test" -m "This message comes from another device
 * Make sure that both devices are connected to the same network (e.g. they are both connected to the same WiFi network)
 
 * If the MQTT server is active in a Windows machine, make sure to allow the *mosquitto* program to communicate through your firewall.
+
+
+# Between a VM and its host
+
+(under construction)
