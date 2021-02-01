@@ -94,6 +94,8 @@ Note the ```Starting in local only mode.``` message. For Mosquitto to communicat
 # Config file for mosquitto
 # Plain MQTT protocol
 listener 1883
+protocol mqtt
+allow_anonymous true
 ```
 
 2. We will now save this file to the "default" Command Prompt location so it is always visible to Mosquitto. Open a new command prompt window, and see what the default folder is:
