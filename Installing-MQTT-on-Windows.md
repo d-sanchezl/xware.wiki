@@ -86,7 +86,7 @@ By default, MQTT on Windows can only communicate locally. If you run the Mosquit
 
 <p align="center"> <img src="img/windows-mqtt-cmd.png" width="70%" heigth="70%"> </p>
 
-Note the ```Starting in local only mode.```message. For Mosquitto to communicate to other devices (such as a Raspberry Pi client), a *listener* must be configured.
+Note the ```Starting in local only mode.``` message. For Mosquitto to communicate to other devices (such as a Raspberry Pi client), a *listener* must be configured.
 
 1. Create a new notepad file and write the following contents on it:
 
@@ -98,7 +98,7 @@ listener 1883
 
 2. We will now save this file to the "default" Command Prompt location so it is always visible to Mosquitto. Open a new command prompt window, and see what the default folder is:
 
-<p align="center"> <img src="img/windows-default.png" width="40%" heigth="40%"> </p>
+<p align="center"> <img src="img/windows-default.png" width="60%" heigth="60%"> </p>
 
 * In this case, the default cmd location is "C:\Users\User". Save this notepad file in this location and name it *mosquitto.conf*. Make sure it is saved as *mosquitto.conf* rather than *mosquitto.conf.txt*. If you use the default Windows Notepad, make sure to change the Type option from ```Text document (\*.txt)``` to ```All files (\*.\*)```.
 
