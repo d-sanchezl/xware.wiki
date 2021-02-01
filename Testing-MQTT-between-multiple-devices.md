@@ -13,21 +13,33 @@ This next section details testing between two physical devices (e.g. two Raspber
 ```
 mosquitto_sub -h [IPADRESS] -t "Test"
 ```
+<p align="center"> <img src="img/crossdevice-sub.png" width="70%" heigth="70%"> </p>
 
-* In the [IPADRESS] field, type the IP address of the device where the server is located. On Linux, hover your mouse cursor over the Networks icon in the top-right corner of the screen, or by typing ``ìfconfig``` on a terminal. On Windows, verify this IP address by using ``ìpconfig``` on a different command prompt window.
+* In the [IPADRESS] field, type the IP address of the device where the server is located. On Linux, verify this IP address by hovering your mouse cursor over the Networks icon in the top-right corner of the screen, or by typing ```ifconfig``` on a terminal. On Windows, use ```ipconfig``` on a different command prompt window.
 
-* If the device with the server is the local device, you can type ```localhost``` instead of the IP address
+* If the device with the server is the local device, you can type ```localhost``` instead of the IP address.
 
 3. Publish a message to this topic from a different device, opening a command prompt / terminal there and typing:
 
 ```
 mosquitto_pub -h [IPADRESS] -t "Test" -m "This message comes from another device"
 ```
+<p align="center"> <img src="img/crossdevice-pub.png" width="70%" heigth="70%"> </p>
 
 4. If the subscribed device receives the message, cross-device communication has been successfully tested. Otherwise, try these troubleshooting steps:
+<p align="center"> <img src="img/crossdevice-success.png" width="70%" heigth="70%"> </p>
 
 ## Troubleshooting
 
 * Make sure that MQTT pub/sub functionality works in a single device, by using the previous commands on two command windows inside a single device.
 
-* Make sure that both devices are connected to the same network (e.g. they are both connected to the same WiFi network)
+* Make sure that both devices are connected to the same network (e.g. they are both connected to the same WiFi network).
+
+* If the MQTT server is active in a Windows machine, make sure to allow the *mosquitto* program to communicate through your firewall.
+
+* Try manually typing the local IP address in the Server device instead of using the "localhost" keyword.
+
+
+# Between a VM and its host
+
+(under construction)
