@@ -19,7 +19,7 @@ XWare operates on a Linux environment. Guides to install Raspberry Pi OS (a flav
 
 Enabling MQTT functionality to a point where a user might use their own python code to network multiple devices requires the following:
 
-[[MQTT for Linux|Installing-MQTT-on-Linux]] ([[for Windows|Installing-MQTT-on-Windows]])\
+[[MQTT for Linux|Installing-MQTT-on-Linux]] ([[instructions for Windows|Installing-MQTT-on-Windows]])\
 [[Testing MQTT comunication|Testing-MQTT-between-multiple-devices]]\
 Using MQTT with Python (under construction)
 
