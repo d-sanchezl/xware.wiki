@@ -105,3 +105,15 @@ listener 1883
 3. Open a new command prompt and enter ```mosquitto -c mosquitto.conf -v``` to verify that the local mode message does not appear anymore:
 
 <p align="center"> <img src="img/windows-mqtt-cmd-online.png" width="50%" heigth="50%"> </p>
+
+# Summary
+
+When using Windows as an MQTT server, remember to run the following in a command prompt window:
+
+```
+mosquitto -c mosquitto.conf -v
+```
+
+This window must remain open; closing it will shut down the MQTT server.
+
+To create a subscriber or to send a message as a publisher, use the ```mosquitto_sub``` and  ```mosquitto_pub``` commands as explained in the Verification section of this page. above
