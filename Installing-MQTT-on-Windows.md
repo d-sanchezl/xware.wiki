@@ -1,6 +1,6 @@
 # Installation
 
-Note: this MQTT for Windows guide was heavily based on [this guide](http://www.steves-internet-guide.com/install-mosquitto-broker/) and this guide.
+Note: this MQTT for Windows guide was heavily based on [this guide](http://www.steves-internet-guide.com/install-mosquitto-broker/).
 
 1. Head to [Mosquitto's downloads page](https://mosquitto.org/download/) and download the binary installer that suits your system - most likely the 64-bit build.
 
