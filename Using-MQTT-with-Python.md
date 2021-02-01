@@ -15,15 +15,15 @@ You must install python on Windows by downloading it from [the official website]
 
 Verify that Python was correctly installed by typing ```python``` on a command window, making sure this starts a python session (noted by the ```>>>```):
 
-<p align="center"> <img src="img/python-install.png" width="50%" heigth="50%"> </p>
+<p align="center"> <img src="img/python-install.png" width="60%" heigth="60%"> </p>
 
-To install the MQTT python library, you may use the following command in a (different) command propmt window:
+To install the MQTT python library, you may use the following command in a (different) command prompt window:
 
 ```
 pip3 install paho-mqtt
 ```
 
-As for an IDE, you may also use a Windows version of [Thonny](https://thonny.org/), or you can use a more full-fledged IDE like [Spyder](https://github.com/spyder-ide/spyder), [Atom](https://atom.io/) or [Visual Studio Code](https://code.visualstudio.com/)
+As for an IDE, you may also use a Windows version of [Thonny](https://thonny.org/), or you can use a more full-fledged IDE like [Spyder](https://github.com/spyder-ide/spyder), [Atom](https://atom.io/) or [Visual Studio Code](https://code.visualstudio.com/).
 
 # Using MQTT with Python
 
