@@ -93,7 +93,7 @@ Variable value: ```C:\Program Files\Java\jdk1.8.0_281```
 
 ```org.eclipse.om2m.binding.mqtt_\[version number]```
 
-* If it does, you compiled OM2M successfully.
+* If it does, you compiled OM2M and the MQTT plugin successfully.
 
 # Verification
 
