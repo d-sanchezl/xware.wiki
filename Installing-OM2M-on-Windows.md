@@ -1,4 +1,4 @@
-At the time of writing, the pre-compiled versions of OM2M available on the OM2M website do not include the MQTT plugin. We will compile OM2M ourselves, which require both Apache Maven and Git.
+At the time of writing, the pre-compiled versions of OM2M available on the OM2M website do not include the MQTT plugin. We will compile OM2M ourselves, which requires both Apache Maven and Git.
 
 1. First, download Apache Maven by entering their download page (https://maven.apache.org/download.cgi) and, under Files, downloading the "Binary zip archive". Use the link under the "Link" column:
 
@@ -24,7 +24,7 @@ At the time of writing, the pre-compiled versions of OM2M available on the OM2M 
 
 ```git clone https://git.eclipse.org/r/om2m/org.eclipse.om2m```
 
-* This will create a "org.eclipse.om2m" folder in the "default" Command Prompt location, which is usually "C:\Users\[username]".
+* This will create a "org.eclipse.om2m" folder in the "default" Command Prompt location, which is usually C:\Users\\[username].
 
 9. Enter the "org.eclipse.om2m" folder and go into the "org.eclipse.om2m.site.in-cse" subfolder, and open the “om2m.product” file. When asked what program to open with, select Notepad or any other text editor.
 
@@ -42,9 +42,59 @@ At the time of writing, the pre-compiled versions of OM2M available on the OM2M 
 * And **add** this below:
 ```<plugin id="org.eclipse.om2m.binding.mqtt" autoStart="true" startLevel="2" />```
 
-<p align="center"> <img src="img/windows-om2m-product2.png" width="40%" heigth="40%"> </p>
+<p align="center"> <img src="img/windows-om2m-product2.png" width="50%" heigth="50%"> </p>
 
 * In both cases make sure to keep the proper indentation. Save the file and and exit.
 
+11. Finally, we must create a **new** Environment Variable and add the location of Java JDK. Enter the Environment Variables window, much as you would to add a variable to PATH; but instead of **editing** the PATH variable, you must **create** a new variable. More detailed instructions can be found [here](https://kb.wisc.edu/cae/page.php?id=24500), courtesy of the University of Wisconsin-Madison. Use these parameters:
 
+Variable name: ```JAVA_HOME```\
+Variable value: ```C:\Program Files\Java\jdk1.8.0_281```
 
+* If you installed Java elsewhere, use this other install location; just make sure to point to the JDK folder and not the JRE folder.
+
+12. Open a new command window and use cd to change to your _org.eclipse.om2m_ directory. For example:
+
+```cd C:\Users\User\org.eclipse.om2m```
+
+* Then, begin the compilation process by typing:
+
+```mvn clean install -DskipTests=true```
+
+* Note that this requires an internet connection, despite already having cloned/downloaded the OM2M source. After a few minutes, the compilation should complete:
+
+<p align="center"> <img src="img/windows-om2m-success.png" width="50%" heigth="50%"> </p>
+
+13. Create a new OM2M folder wherever you like; the final, usable installation of OM"M will eventually be here. For this tutorial, we will use ```C:\Users\User\OM2M```.
+
+14. Go to ```C:\Users\User\org.eclipse.om2m\org.eclipse.om2m.site.in-cse\target\products\in-cse\win32\win32``` and copy the "x86_64" folder found there to your new OM2M folder. Once there, rename it to "in-cse".
+
+15. Go to ```C:\Users\User\org.eclipse.om2m\org.eclipse.om2m.site.mn-cse\target\products\mn-cse\win32\win32``` and copy the "x86_64" folder found there to your new OM2M folder. Once there, rename it to "mn-cse".
+
+* Note: these last "x86_64" folders in steps 14 and 15 might be named differently if you use Windows x32.
+
+16. After these operations, you should have a folder tree that looks as this:
+
+```
+> OM2M
+  > in-cse
+    > configuration
+    > configurations
+    > p2
+    > plugins
+  > mn-cse
+    > configuration
+    > configurations
+    > p2
+    > plugins
+```
+
+17. As a final verification, go to ```C:\Users\\[username]\OM2M\in-cse\plugins``` and make sure the following file exists:
+
+```org.eclipse.om2m.binding.mqtt_\[version number]```
+
+* If it does, you compiled OM2M and the MQTT plugin successfully.
+
+# Verification
+
+(under construction)
