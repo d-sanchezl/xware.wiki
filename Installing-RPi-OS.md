@@ -44,7 +44,7 @@ sudo apt-get upgrade
 
 <p align="center"> <img src="img/vmware-setup.png" width="40%" heigth="40%"> </p>
 
-4. Select the *Graphic Install* option using the arrow keys and Return key. After that, use a mouse and keyboard to go through the installation process.
+4. Start the Virtual Machine. Select the *Graphic Install* option using the arrow keys and Return key. After that, use a mouse and keyboard to go through the installation process.
 
 <p align="center"> <img src="img/vmware-install.png" width="50%" heigth="50%"> </p>
 
@@ -71,7 +71,7 @@ sudo apt-get upgrade
 8. *For VMWare users:* Virtual machine software usually includes an optional installer to better integrate the client (virtual Linux) and the host (most likely Windows or Mac OS). In the case of VMWare, *VMWare Tools* allows a user to share the copy/paste functionality between client and host. To install VMWare Tools, run the following command in the terminal:
 
 ```
-sudo apt-get open-vm-tools-desktop
+sudo apt-get install open-vm-tools-desktop
 ```
 
 9. Shut down and then turn on the Linux virtual machine. Copy/paste functionality and window resolution scaling should now be enabled.
