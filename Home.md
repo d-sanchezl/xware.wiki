@@ -27,7 +27,7 @@ Enabling MQTT functionality to a point where a user might use their own python c
 
 Besides MQTT and Python, XWare has other dependencies that must be installed on the Server device. This includes OM2M functionality, which itself requires Java.
 
-Java 1.8<sup>1</sup> for Linux (for Windows) (under construction)\
+Java 1.8<sup>1</sup> for Linux ([[instructions for Windows|Installing-Java-1.8-on-Windows]])\
 OM2M installation for Linux (for Windows) (under construction)
 
 <sup>1</sup> Note that Oracle Java 1.8 is required; OpenJDK or later versions of Java are unsupported.
