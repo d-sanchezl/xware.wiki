@@ -8,7 +8,7 @@ At the time of writing, the pre-compiled versions of OM2M available on the OM2M 
 
 3. Verify that Maven was installed properly by typing ```mvn -version``` in a command window.
 
-<p align="center"> <img src="img/windows-maven-check.png" width="60%" heigth="60%"> </p>
+<p align="center"> <img src="img/windows-maven-check.png" width="70%" heigth="70%"> </p>
 
 4. Now, Install Git by going to their download page (https://git-scm.com/download/win) and downloading the installer for your Windows version (most likely, "64-bit Git for Windows Setup").
 
