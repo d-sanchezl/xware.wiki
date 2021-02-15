@@ -89,12 +89,41 @@ Variable value: ```C:\Program Files\Java\jdk1.8.0_281```
     > plugins
 ```
 
-17. As a final verification, go to ```C:\Users\\[username]\OM2M\in-cse\plugins``` and make sure the following file exists:
+17. Go to ```C:\Users\[username]\OM2M\in-cse\configuration``` and open the ```config.ini``` file. Add the following lines at the end:
+
+```
+# MQTT config
+org.eclipse.om2m.mqtt.ip=localhost
+org.eclipse.om2m.mqtt.port=1883
+org.eclipse.om2m.mqtt.username=null
+org.eclipse.om2m.mqtt.password=null
+org.eclipse.om2m.mqtt.timeout=20
+```
+
+17. Perform the following checks to make sure everything was installed correctly:
+
+A) Go to ```C:\Users\[username]\OM2M\in-cse\plugins``` and make sure the following file exists:
 
 ```org.eclipse.om2m.binding.mqtt_\[version number]```
 
-* If it does, you compiled OM2M and the MQTT plugin successfully.
+B) Execute ```C:\Users\[username]\OM2M\in-cse\start.bat``` by double clicking it (this starts OM2M). Wait for it to start up and display ```osgi>``` as in the following image:
+
+<p align="center"> <img src="img/windows-om2m-start.png" width="50%" heigth="50%"> </p>
+
+* Now type ```ss mqtt```. You should get a confirmation that an MQTT plugin is running:
+
+<p align="center"> <img src="img/windows-om2m-mqtt-check.png" width="50%" heigth="50%"> </p>
+
+18. OM2M installation is complete. You may close any remaining command prompt windows.
 
 # Verification
 
-(under construction)
+1. Open a new command window and start the MQTT server:
+
+```mosquitto -c mosquitto.conf -v```
+
+2. Start the OM2M server by executing the following file:
+
+```C:\Users\[username]\OM2M\in-cse\start.bat```
+
+3. (FINAL CHECK UNDER CONSTRUCTION)
