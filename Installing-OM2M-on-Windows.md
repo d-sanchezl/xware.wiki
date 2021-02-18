@@ -131,7 +131,7 @@ B) Execute ```C:\Users\[username]\OM2M\in-cse\start.bat``` by double clicking it
 
 C) In a browser window, open the URL ```http://127.0.0.1:8080/webpage```; this is the OM2M interface. Enter the default user and password "admin" and "admin" respectively, and you should see an interface similar to this:
 
-<p align="center"> <img src="img/om2m-login.png" width="50%" heigth="50%"> </p>
+<p align="center"> <img src="img/om2m-login.png" width="30%" heigth="30%"> </p>
 <p align="center"> <img src="img/om2m-default-screen.png" width="50%" heigth="50%"> </p>
 
 19. OM2M installation is complete. You may close any remaining command prompt windows.
@@ -144,24 +144,91 @@ The following verification involves a second machine (the gateway) sending a com
 
 Correct functioning of this verification means that your machines are ready to run XWare Gateway and XWare Server.
 
-1. (Windows Server) Open a new command window and start the MQTT server:
+1. **(Windows Server)** Open a new command window and start the MQTT server:
 
 ```mosquitto -c mosquitto.conf -v```
 
-2. (Windows Server) Start the OM2M server by executing the following file:
+2. **(Windows Server)** Start the OM2M server by executing the following file:
 
 ```C:\Users\[username]\OM2M\in-cse\start.bat```
 
-3. (Windows Server) Open the OM2M user interface by opening ```http://127.0.0.1:8080/webpage```
+3. **(Windows Server)** Open the OM2M user interface by opening ```http://127.0.0.1:8080/webpage```
 
 <p align="center"> <img src="img/om2m-default-screen.png" width="50%" heigth="50%"> </p>
 
-4. (Gateway) Open the ```xware_lib_om2m.py``` library from the [libraries directory](../../tree/main/libraries) and copy its contents to a blank python file - in, for example, the Thonny IDE. Specifically, we only need the ```import``` lines and the two functions ```primitiveContentPayload``` and ```createApplicationPayload```, so feel free to only copy that. Save this file in a location of your choosing.
+4. **(Gateway)** Download the ```xware_lib_om2m.py``` python library from the [libraries directory](../../tree/main/libraries) to a location of your choosing.
 
-<p align="center"> <img src="img/om2m-verification-gateway-code.png" width="50%" heigth="50%"> </p>
+* As there is no "download" button for single files in GitHub, you may **A)** clone the entire XWare repo, or **B)** copy the contents of the ```xware_lib_om2m.py``` file, paste them into a new python file in the Gateway, and save this file with this exact filename to a location of your choosing.
 
-5. (Gateway) Append the following code to this file:
+5. **(Gateway)** On this same location, create a new python file with the following contents:
 
 ```python
+# Functions adapted from jairoseros' work:
+# https://github.com
+# /SELF-Software-Evolution-Lab/Adaptive-Architecture-for-Transient-IoT-Systems
 
+# Import necessary packages
+import paho.mqtt.client as mqtt # MQTT
+import os # To create and manage directories
+import time # To time sending intervals
+
+# Import xware libraries
+from xware_lib_om2m import *
+
+#====================
+# USER PARAMETERS
+
+deviceName = 'SampleDevice'
+
+deviceTag = 'accelerometer'
+sensorTag = 'vertical_accel'
+F = 100
+t = 1
+T = 20
+valueConversion = 1
+
+#====================
+# MQTT OM2M PARAMETERS
+
+# Message timers
+waitTime = 0.1
+retryWaitTime = 1
+maxWaitTime = 6
+
+# OM2M addresses
+authOM2M = 'admin:admin'
+to_app  = '/in-cse/in-name'
+topicReq = '/oneM2M/req/'+deviceName+'/in-cse/json'
+topicResp = '/oneM2M/resp/in-cse/'+deviceName+'/json'
+brokerAddress = ' ' # Enter the IP of the Server (e.g. Windows) as a string
+
+#====================
+# MQTT CONNECT TO OM2M
+_xwareglobal_newMessage = None
+_xwareglobal_messageString = ''
+client = mqtt.Client(deviceName, userdata = topicResp)
+client.on_message = onMessageMQTT
+client.on_connect = onConnectMQTT
+client.connect(brokerAddress)
+client.loop_start()
+
+#====================
+# SEND MESSAGE
+payload = createApplicationPayload(authOM2M,to_app,'123456',F,t,T,valueConversion,deviceTag,sensorTag,deviceName)
+sendAndWaitMQTT(client,topicReq,payload,waitTime,retryWaitTime,maxWaitTime)
 ```
+
+6. **(Gateway)** On this file, find the ```brokerAddress``` variable (line 38) and replace it with the IP address of your Windows machine. 
+
+7. **(Gateway)** Run this python file. You should get no messages, but no python errors either.
+
+8. **(Windows Server)** Return to the OM2M interface, and click on ```in-name```; this will update the page. You should see that a "SampleDevice" item has appeared at the end of the resource tree:
+
+<p align="center"> <img src="img/om2m-SampleDevice-verification.png" width="50%" heigth="50%"> </p>
+
+9. If this SampleDevice appears, you are now ready to deploy XWare, as all of its required dependencies (MQTT, Java, OM2M) have been installed. If this verification failed: check for the following issues:
+
+* Verify that regular [[MQTT communication works properly|Installing-MQTT-on-Windows#verification]].
+* Check that, in the C:\Users\[username]\OM2M\in-cse\configuration\config.ini file, you replaced the ```localhost``` keyword with the IP of your Windows machine
+* Make sure that you changed the ```brokerAddress``` variable value in the python code above.
+* Double-check that this new python file is in the same folder as the ```xware_lib_om2m.py``` library,
