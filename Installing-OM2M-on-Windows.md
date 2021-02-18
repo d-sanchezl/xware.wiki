@@ -104,7 +104,18 @@ org.eclipse.om2m.mqtt.password=null
 org.eclipse.om2m.mqtt.timeout=20
 ```
 
-17. Perform the following checks to make sure everything was installed correctly:
+*Note: you *must* replace the word "localhost" with the IP of your Windows machine, even if this is technically the local host. If your IP was, for example, 192.200.10.20:
+
+```
+# MQTT config
+org.eclipse.om2m.mqtt.ip=192.200.10.20
+org.eclipse.om2m.mqtt.port=1883
+org.eclipse.om2m.mqtt.username=null
+org.eclipse.om2m.mqtt.password=null
+org.eclipse.om2m.mqtt.timeout=20
+```
+
+18. Perform the following checks to make sure everything was installed correctly:
 
 A) Go to ```C:\Users\[username]\OM2M\in-cse\plugins``` and make sure the following file exists:
 
@@ -118,16 +129,39 @@ B) Execute ```C:\Users\[username]\OM2M\in-cse\start.bat``` by double clicking it
 
 <p align="center"> <img src="img/windows-om2m-mqtt-check.png" width="50%" heigth="50%"> </p>
 
-18. OM2M installation is complete. You may close any remaining command prompt windows.
+C) In a browser window, open the URL ```http://127.0.0.1:8080/webpage```; this is the OM2M interface. Enter the default user and password "admin" and "admin" respectively, and you should see an interface similar to this:
+
+<p align="center"> <img src="img/om2m-login.png" width="50%" heigth="50%"> </p>
+<p align="center"> <img src="img/om2m-default-screen.png" width="50%" heigth="50%"> </p>
+
+19. OM2M installation is complete. You may close any remaining command prompt windows.
 
 # Verification
 
-1. Open a new command window and start the MQTT server:
+The following verification involves a second machine (the gateway) sending a command to OM2M in the host machine, via MQTT communication protocols. 
+
+* Each step is marked as (Windows Server) or as (Gateway) to identify if the step involves this Windows machine in which OM2M was just installed or the secondary Gateway device - most likely a Raspberry.
+
+Correct functioning of this verification means that your machines are ready to run XWare Gateway and XWare Server.
+
+1. (Windows Server) Open a new command window and start the MQTT server:
 
 ```mosquitto -c mosquitto.conf -v```
 
-2. Start the OM2M server by executing the following file:
+2. (Windows Server) Start the OM2M server by executing the following file:
 
 ```C:\Users\[username]\OM2M\in-cse\start.bat```
 
-3. (FINAL CHECK UNDER CONSTRUCTION)
+3. (Windows Server) Open the OM2M user interface by opening ```http://127.0.0.1:8080/webpage```
+
+<p align="center"> <img src="img/om2m-default-screen.png" width="50%" heigth="50%"> </p>
+
+4. (Gateway) Open the ```xware_lib_om2m.py``` library from the [libraries directory](../../tree/main/libraries) and copy its contents to a blank python file - in, for example, the Thonny IDE. Specifically, we only need the ```import``` lines and the two functions ```primitiveContentPayload``` and ```createApplicationPayload```, so feel free to only copy that. Save this file in a location of your choosing.
+
+<p align="center"> <img src="img/om2m-verification-gateway-code.png" width="50%" heigth="50%"> </p>
+
+5. (Gateway) Append the following code to this file:
+
+```python
+
+```
