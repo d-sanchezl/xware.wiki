@@ -156,9 +156,9 @@ Correct functioning of this verification means that your machines are ready to r
 
 <p align="center"> <img src="img/om2m-default-screen.png" width="50%" heigth="50%"> </p>
 
-4. **(Gateway)** Download the ```xware_lib_om2m.py``` python library from the [libraries directory](../../tree/main/libraries) to a location of your choosing.
+4. **(Gateway)** Download the ```xware_lib_om2m.py``` and ```xware_globals.py``` python modules from the [libraries directory](../../tree/main/libraries) to a location of your choosing.
 
-* As there is no "download" button for single files in GitHub, you may **A)** clone the entire XWare repo, or **B)** copy the contents of the ```xware_lib_om2m.py``` file, paste them into a new python file in the Gateway, and save this file with this exact filename to a location of your choosing.
+* As there is no "download" button for single files in GitHub, you may **A)** clone the entire XWare repo via Git, or **B)** copy the contents of each file, paste them into two separate .py files, and save these files with the exact filenames that they have in the repository. Save both files to a location of your choosing in the Gateway.
 
 5. **(Gateway)** On this same location, create a new python file with the following contents:
 
@@ -174,6 +174,7 @@ import time # To time sending intervals
 
 # Import xware libraries
 from xware_lib_om2m import *
+import xware_globals
 
 #====================
 # USER PARAMETERS
@@ -200,12 +201,10 @@ authOM2M = 'admin:admin'
 to_app  = '/in-cse/in-name'
 topicReq = '/oneM2M/req/'+deviceName+'/in-cse/json'
 topicResp = '/oneM2M/resp/in-cse/'+deviceName+'/json'
-brokerAddress = ' ' # Enter the IP of the Server (e.g. Windows) as a string
+brokerAddress = '192.128.6.70' # Replace with the IP of the Server (e.g. Windows) as a string
 
 #====================
 # MQTT CONNECT TO OM2M
-_xwareglobal_newMessage = None
-_xwareglobal_messageString = ''
 client = mqtt.Client(deviceName, userdata = topicResp)
 client.on_message = onMessageMQTT
 client.on_connect = onConnectMQTT
@@ -218,7 +217,7 @@ payload = createApplicationPayload(authOM2M,to_app,'123456',F,t,T,valueConversio
 sendAndWaitMQTT(client,topicReq,payload,waitTime,retryWaitTime,maxWaitTime)
 ```
 
-6. **(Gateway)** On this file, find the ```brokerAddress``` variable (line 38) and replace it with the IP address of your Windows machine. 
+6. **(Gateway)** On this file, find the ```brokerAddress``` variable (line 39) and replace it with the IP address of your Windows machine. 
 
 7. **(Gateway)** Run this python file. You should get no messages, but no python errors either.
 
@@ -231,4 +230,4 @@ sendAndWaitMQTT(client,topicReq,payload,waitTime,retryWaitTime,maxWaitTime)
 * Verify that regular [[MQTT communication works properly|Installing-MQTT-on-Windows#verification]].
 * Check that, in the C:\Users\[username]\OM2M\in-cse\configuration\config.ini file, you replaced the ```localhost``` keyword with the IP of your Windows machine
 * Make sure that you changed the ```brokerAddress``` variable value in the python code above.
-* Double-check that this new python file is in the same folder as the ```xware_lib_om2m.py``` library,
+* Double-check that this new python file is in the same folder as the ```xware_lib_om2m.py``` and the ```xware_globals.py``` files.
