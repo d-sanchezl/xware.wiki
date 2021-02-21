@@ -1,14 +1,14 @@
 Once MQTT has been installed in at least two devices, cross-device communications can be tested. This test is very important, as it will allow a user to know if any XWare or otherwise MQTT errors come from an error in utilization or an underlying networking issue.
 
-The next section details testing between two physical devices (e.g. two Raspberry Pi's, one Raspberry and one Windows). If you wish to use a connection between a virtual Raspberry client and its Windows/Linux host, first [enable bridge networking in your virtual machine](#bridging-a-vm-and-its-host).
+The next section details testing between two physical devices (e.g. two Raspberry Pi's, one Raspberry, and one Windows). If you wish to use a connection between a virtual Raspberry client and its Windows/Linux host, first [enable bridged networking in your virtual machine](#bridging-a-vm-and-its-host).
 
 # Between two physical devices
 
-1. Enable the MQTT server in the device you desire. If unsure, the device with the highest processing capabilities should act as a server, while low powered devices should be gateways (devices where sensor data is gathered to be later sent to the server).
+1. Enable the MQTT server in the device you desire. If unsure, the device with the highest processing capabilities should act as a server, while low-powered devices should be gateways (devices where sensor data is gathered to be later sent to the server).
 
 * If the server is a Raspberry Pi, nothing needs to be done - the MQTT server is active by default. If the server is a Windows machine, activate the server in a Command Prompt as shown [[here|Installing-MQTT-on-Windows#summary]].
 
-2. Activate a subscription in one device in a command prompt / terminal, with for example:
+2. Activate a subscription in one device in a command prompt/terminal, with for example:
 
 ```
 mosquitto_sub -h [IPADRESS] -t "Test"
@@ -19,7 +19,7 @@ mosquitto_sub -h [IPADRESS] -t "Test"
 
 * If the device with the server is the local device, you can type ```localhost``` instead of the IP address.
 
-3. Publish a message to this topic from a different device, opening a command prompt / terminal there and typing:
+3. Publish a message to this topic from a different device, opening a command prompt/terminal there and typing:
 
 ```
 mosquitto_pub -h [IPADRESS] -t "Test" -m "This message comes from another device"
