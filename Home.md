@@ -30,7 +30,7 @@ Besides MQTT and Python, XWare has other dependencies that must be installed on 
 Java 1.8<sup>1</sup> for Linux ([[instructions for Windows|Installing-Java-1.8-on-Windows]])\
 OM2M installation for Linux ([[instructions for Windows|Installing-OM2M-on-Windows]])
 
-<sup>1</sup> Note that Oracle Java 1.8 is required; OpenJDK or later versions of Java are unsupported.
+<sup>1</sup> Note that Oracle Java JDK 1.8 is required; OpenJDK or later versions of Java JDK are unsupported.
 
 ## XWare Tutorial
 
