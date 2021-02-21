@@ -1,4 +1,4 @@
-Whether you want to write your own code for MQTT communication or if you wish to deploy XWare, Python and some specific libraries need to be installed. If you have already installed Python and the MQTT Python library, head to [the usage guide below](#using-mqtt-with.-python).
+Whether you want to write your own code for MQTT communication or if you wish to deploy XWare, Python and some specific libraries need to be installed. If you have already installed Python and the MQTT Python library, head to [the usage guide below](#using-mqtt-with-python).
 
 # Python on Linux
 
