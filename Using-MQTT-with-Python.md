@@ -33,7 +33,7 @@ Regardless of which IDE you choose, you will have to configure it to use the Pyt
 
 # Using MQTT with Python
 
-The following is only compulsory if you plan on writing your own code, but it might be a good exercise even if yopu only intend to deploy XWare without making any miodifications to it. Note that the following example code was made based on [this resource](http://www.steves-internet-guide.com/publishing-messages-mqtt-client/).
+The following is only compulsory if you plan on writing your own code, but it might be a good exercise even if you only intend to deploy XWare without making any modifications to it. Note that the following example code was made based on [this resource](http://www.steves-internet-guide.com/publishing-messages-mqtt-client/).
 
 ## Making a subscriber client
 
