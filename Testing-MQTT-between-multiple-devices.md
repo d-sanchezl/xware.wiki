@@ -42,10 +42,10 @@ mosquitto_pub -h [IPADRESS] -t "Test" -m "This message comes from another device
 
 # Bridging a VM and its host
 
-While running your Raspberry virtual machine, click on Player -> Manage -> Virtual Machine Settings. Then select Network Adapter, and choose the "Bridged" option. This will place your Virtual Machine on the same network as the host, meaning that the virtual Raspberry can interface with the host as if it was a physical device connected through WiFi or Ethernet.
+* For VMWare users: While running your Raspberry virtual machine, click on Player -> Manage -> Virtual Machine Settings. Then select Network Adapter, and choose the "Bridged" option. This will place your Virtual Machine on the same network as the host, meaning that the virtual Raspberry can interface with the host as if it was a physical device connected through WiFi or Ethernet.
 
 <p align="center"> <img src="img/vmware-bridged-network.png" width="50%" heigth="50%"> </p>
 
-You can find a guide on the also popular VirtualBox [here](https://www.nakivo.com/blog/virtualbox-network-setting-guide/) - simply select the "Bridged" option.
+* VirtualBox users: you can find a guide on the also popular VirtualBox [here](https://www.nakivo.com/blog/virtualbox-network-setting-guide/) - simply select the "Bridged" option.
 
 After this connection is established, follow the same steps as for two physical devices, found [above](#between-two-physical-devices).
