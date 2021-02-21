@@ -37,13 +37,13 @@ mosquitto -v
 
 <p align="center"> <img src="img/windows-mqtt-cmd.png" width="60%" heigth="60%"> </p>
 
-8. Add the Mosquitto install directory to the PATH variable so that the 'change directory' command can be omitted, and the 'mosquitto' command (along other commands) can be executed directly in any Command Prompt. For a guide on adding a directory to PATH as found in Stack Overflow, [click here](https://stackoverflow.com/a/44272417).
+8. Add the Mosquitto install directory to the PATH variable so that the 'change directory' command can be omitted, and the 'mosquitto' command (along with other commands) can be executed directly in any Command Prompt. For a guide on adding a directory to PATH as found in Stack Overflow, [click here](https://stackoverflow.com/a/44272417).
 
 **More installation steps are required (see the Installation (contd.) section below)** but a quick verification of the correct installation of MQTT thus far can be done.
 
 # Verification
 
-To verify that MQTT was installed correctly, two clients can be executed on a single Winbdows machine, which in turn also holds the server.
+To verify that MQTT was installed correctly, two clients can be executed on a single Windows machine, which in turn also holds the server.
 
 1. Start the server in a Command Prompt using ```mosquitto -v```
 
@@ -71,11 +71,11 @@ mosquitto_pub -h [address] -t [topic name in ""] -m [message in ""]
 mosquitto_pub -h localhost -t "TestTopic/SubTopic" -m "This is a message"
 ```
 
-3. If MQTT was installed correctly, messages sent by the *publisher* should reach the *subscriber*. IThe following image contains three resulting Command Prompt windows:
+3. If MQTT was installed correctly, messages sent by the *publisher* should reach the *subscriber*. The following image contains three resulting Command Prompt windows:
 
 * The uppermost window is the MQTT server, which regulates communications between MQTT clients.
 * the rightmost window is used to send messages as the publisher
-* the lower left window receives said messages as the subscriber
+* the lower-left window receives said messages as the subscriber
 
 <p align="center"> <img src="img/windows-mqtt-local-test.png" width="70%" heigth="70%"> </p>
 <p align="center"> (right click and open in new tab to enlarge) </p>
