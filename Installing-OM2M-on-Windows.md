@@ -225,9 +225,9 @@ sendAndWaitMQTT(client,topicReq,payload,waitTime,retryWaitTime,maxWaitTime)
 
 <p align="center"> <img src="img/om2m-SampleDevice-verification.png" width="50%" heigth="50%"> </p>
 
-9. If this SampleDevice appears, you are now ready to deploy XWare, as all of its required dependencies (MQTT, Java, OM2M) have been installed. If this verification failed: check for the following issues:
+9. If this SampleDevice appears, you are now ready to deploy XWare, as all of its required dependencies (MQTT, Java, OM2M) have been installed. If this verification failed, check for the following issues:
 
 * Verify that regular [[MQTT communication works properly|Installing-MQTT-on-Windows#verification]].
-* Check that, in the C:\Users\[username]\OM2M\in-cse\configuration\config.ini file, you replaced the ```localhost``` keyword with the IP of your Windows machine
+* Check that, in the C:\Users\\[username]\OM2M\in-cse\configuration\config.ini file, you replaced the ```localhost``` keyword with the IP of your Windows machine
 * Make sure that you changed the ```brokerAddress``` variable value in the python code above.
 * Double-check that this new python file is in the same folder as the ```xware_lib_om2m.py``` and the ```xware_globals.py``` files.
