@@ -17,7 +17,7 @@ mosquitto_sub -h [IPADRESS] -t "Test"
 
 * In the [IPADRESS] field, type the IP address of the device where the server is located. On Linux, verify this IP address by hovering your mouse cursor over the Networks icon in the top-right corner of the screen, or by typing ```ifconfig``` on a terminal. On Windows, use ```ipconfig``` on a different command prompt window.
 
-* If the device with the server is the local device, you can type ```localhost``` instead of the IP address.
+* If the device with the server is the local device, and this device is a Raspberry Pi, you can type ```localhost``` instead of the IP address. Windows requires the full IP, even if it is the IP of the machine itself.
 
 3. Publish a message to this topic from a different device, opening a command prompt/terminal there and typing:
 
