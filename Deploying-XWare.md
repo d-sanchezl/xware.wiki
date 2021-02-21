@@ -45,7 +45,7 @@ Now that all necesary dependencies and files are found on each device, you must 
 
 * brokerAddress: the IP of the device wher XWare Server is running. Failing to set this correctly will yield connection errors.
 
-* samplesLocation: the folder where the data files for a simulated data aquisition are found. This setting is unnecesary if using a real, physical sensor. More details on the "Simulated acquisition" section of this page.
+* samplesLocation: the folder where the data files for a simulated data aquisition are found. This setting is unnecesary if using a real, physical sensor. More details on the [Simulated acquisition](#simulated-acquisition) section of this page.
 
 ===========================
 
@@ -76,12 +76,12 @@ Now that all necesary dependencies and files are found on each device, you must 
 
 ```value = getValueFromTxt()```
 
-* This "getValueFromTxt()" function reads a single value from a txt file instead of obtaining a value from a sensor, to perform a simulated aquisition; more information on this on the "Simulated acquisition" section of this page.
+* This "getValueFromTxt()" function reads a single value from a txt file instead of obtaining a value from a sensor, to perform a simulated aquisition; more information on this on the [Simulated acquisition](#simulated-acquisition) section of this page.
 
-* If using a real, physical sensor, replace this line with whatever code is required to capture the current reading of the sensor and store it as a single value in the "value" variable. This function is called F times per second, so a frequency of 1000 will call this code block 1000 times and record 1000 values.
+* If using a real, physical sensor, replace this line with whatever code is required to capture the current reading of the sensor and store it as a single value in the "value" variable. This function is called F times per second, so a frequency of 1000 will call this code block 1000 times and record 1000 values every second.
 
 # Simulated acquisition
-This section pertains the use of a file with data values for data aquisition as opposed to using a real sensor. This can be useful in testing or proof-of-concept scenarios. If you will use a real sensor, feel free to skip this and go to the next section.
+This section pertains the use of a file with data values for data aquisition as opposed to using a real sensor. This can be useful in testing or proof-of-concept scenarios. If you will use a real sensor, feel free to skip this and go to the [next section](#executing-xware-gateway-and-xware-server).
 
 When performing a simulated aquisition, XWare Gateway will 'collect' data by reading a single line in a txt file or group of txt files every time the ```getValueFromTxt()``` function is caled; meaning, F times per second. The following considerations apply:
 
@@ -92,7 +92,7 @@ When performing a simulated aquisition, XWare Gateway will 'collect' data by rea
 
 * XWare will read all simulated acquisition .txt files in sequential order, depending on their filename. If XWare runs for long enough to read through each line of each file, it will loop back to the first line of the first file and continue the simulated data acquisition.
 
-* The separation of files *does not* assure that they will be separated in the same way by the Server. Files are created in the server by ensuring that each message (and therefore, each resulting .csv file) carries F*t values, regardless of how many values are found on each simulated acquisition .txt file. If you wish to ensure an equvalence of files between the simulated acquisition .txt files and the resulting .csv files, make sure that each .txt file contains **exactly** F*t values.
+* The separation of files *does not* assure that they will be separated in the same way by the Server. Files are created in the server by ensuring that each message (and therefore, each resulting .csv file) carries F\*t values, regardless of how many values are found on each simulated acquisition .txt file. If you wish to ensure an equivalence of files between the simulated acquisition .txt files and the resulting .csv files, make sure that each .txt file contains **exactly** F\*t values.
 
 * These simulated acquisition .txt files must have a two column structure (two numbers separated by a tab ```\t``` character on each line). The first number would belong to time, which is ignored by XRepo Gateway; XRepo Server dictates the timestamps of all incoming values to ensure the synchronization of time between all Gateways. The second number is the value that is read as a simulated sensor value. An example of a properly made simulated acquisition file follows:
 
