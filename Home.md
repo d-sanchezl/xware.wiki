@@ -6,7 +6,7 @@ Here you may find guides on using XWare, along with step-by-step guides on insta
 
 * For a more robust communications solution, information on deploying XWare is also given.
 
-# Requirements
+## Requirements
 
 ### Installing Linux
 
@@ -32,9 +32,8 @@ OM2M installation for Linux ([[instructions for Windows|Installing-OM2M-on-Windo
 
 <sup>1</sup> Note that Oracle Java 1.8 is required; OpenJDK or later versions of Java are unsupported.
 
-# XWare Tutorials
+## XWare Tutorial
 
-Deploying XWare Gateway (under construction)\
-Deploying XWare Server (under construction)\
-Troubleshooting (under construction)
+[[Deploying XWare Gateway and Server|Deploying-XWare]]
+
 
