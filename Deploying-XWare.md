@@ -159,7 +159,9 @@ device_test	2.5258963108062744	2.5462687015533447
 
 5. As this process continues, verify that new files are appearing in the Server in the folder specified by ```csvLocation```.
 
-6. Congratulations! You have properly deployed XWare. If XWare does not function properly, consider verifying the following:
+6. Congratulations! You have properly deployed XWare. If XWare does not function properly, consider verifying the following steps:
+
+## Troubleshooting
 
 * MQTT, Java, and OM2M were verified as per the instructions of each installation guide.
 * The brokerAddress variable was configured properly in the Gateway.
