@@ -1,4 +1,4 @@
-Whether you want to write your own code for MQTT communication or if you wish to deploy XWare, Python and some specific libraries need to be installed. If you have already isntalled Python and the MQTT Python library, head to [the usage guide below](#using-mqtt-with.-python).
+Whether you want to write your own code for MQTT communication or if you wish to deploy XWare, Python and some specific libraries need to be installed. If you have already installed Python and the MQTT Python library, head to [the usage guide below](#using-mqtt-with.-python).
 
 # Python on Linux
 
@@ -7,7 +7,7 @@ Python 3 comes installed by default on Raspberry Pi OS. To install the MQTT pyth
 ```
 pip3 install paho-mqtt
 ```
-For coding purposes, you may use the built-in 'Thonny' IDE (Integrated Development Environment) that is preinstalled in Raspberry Pi OS, althought any python-compatible IDE will work.
+For coding purposes, you may use the built-in 'Thonny' IDE (Integrated Development Environment) that is pre-installed in Raspberry Pi OS, although any python-compatible IDE will work.
 
 # Python on Windows
 
@@ -72,7 +72,7 @@ client.connect(ipAddress)
 client.loop_forever()
 ```
 
-You can test it by copying it into Thonny and running it, then publishing a message to the specified topic using the terminal / command prompt method:
+You can test it by copying it into Thonny and running it, then publishing a message to the specified topic using the terminal/command prompt method:
 
 ```
 mosquitto_pub -h localhost -t "PythonTest" -m "This message is a python test"
