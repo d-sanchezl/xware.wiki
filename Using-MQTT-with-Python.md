@@ -114,7 +114,7 @@ message = 'This message was sent from python!'
 client.publish(mqttTopic,message)
 ```
 
-You can test it by subscribing to the "PythonTest" topic in a command window, then copying this code into Thonny and running it:
+You can test it by subscribing to the "PythonTest" topic in a command window using the following command line code, then copying the previous code into Thonny and running it:
 
 ```
 mosquitto_sub -h localhost -t "PythonTest"
