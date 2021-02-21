@@ -48,9 +48,9 @@ At the time of writing, the pre-compiled versions of OM2M available on the OM2M 
 
 <p align="center"> <img src="img/windows-om2m-product2.png" width="50%" heigth="50%"> </p>
 
-* In both cases make sure to keep the proper indentation. Save the file and and exit.
+* In both cases make sure to keep the proper indentation. Save the file and exit.
 
-11. Finally, we must create a **new** Environment Variable and add the location of Java JDK. Enter the Environment Variables window, much as you would to add a variable to PATH; but instead of **editing** the PATH variable, you must **create** a new variable. More detailed instructions can be found [here](https://kb.wisc.edu/cae/page.php?id=24500), courtesy of the University of Wisconsin-Madison. Use these parameters:
+11. Finally, we must create a **new** Environment Variable and add the location of Java JDK. Enter the Environment Variables window, much as you would add a variable to PATH; but instead of **editing** the PATH variable, you must **create** a new variable. More detailed instructions can be found [here](https://kb.wisc.edu/cae/page.php?id=24500), courtesy of the University of Wisconsin-Madison. Use these parameters:
 
 Variable name: ```JAVA_HOME```\
 Variable value: ```C:\Program Files\Java\jdk1.8.0_281```
@@ -69,7 +69,7 @@ Variable value: ```C:\Program Files\Java\jdk1.8.0_281```
 
 <p align="center"> <img src="img/windows-om2m-success.png" width="50%" heigth="50%"> </p>
 
-13. Create a new OM2M folder wherever you like; the final, usable installation of OM"M will eventually be here. For this tutorial, we will use ```C:\Users\User\OM2M```.
+13. Create a new OM2M folder wherever you like; the final, usable installation of OM2M will eventually be here. For this tutorial, we will use ```C:\Users\User\OM2M```.
 
 14. Go to ```C:\Users\User\org.eclipse.om2m\org.eclipse.om2m.site.in-cse\target\products\in-cse\win32\win32``` and copy the "x86_64" folder found there to your new OM2M folder. Once there, rename it to "in-cse".
 
