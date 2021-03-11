@@ -8,7 +8,7 @@ Raspberry Pi OS (previously Raspbian) is a Debian-based Linux installation made 
 
 <p align="center"> <img src="img/rpi-os-image.png" width="50%" heigth="50%"> </p>
 
-2. Extract the downloaded ZIP, and use _Balena Etcher_ or other burner software to write the resulting image to a Micro SD card: https://www.balena.io/etcher/
+2. Use _Balena Etcher_ or other burner software to write the downloaded .zip file to a Micro SD card: https://www.balena.io/etcher/
 
 3. Insert the SD card in a Raspberry Pi, connect a monitor and turn it on.
 
