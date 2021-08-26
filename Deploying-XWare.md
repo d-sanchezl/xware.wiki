@@ -171,7 +171,7 @@ device_test	2.5258963108062744	2.5462687015533447
 
 2. Now, identify any applications (the items in the list) which might have unprocessed messages (messages sent by a Gateway but never read by XWare Server). For this, click on the potential culprit application, and then click on the "sampling" and "event" containers. If they do not contain sub-items, this application is clean. If they contain items, it means that a message was sent but never processed.
 
-3. If an application is not "clean", meaning it has lingering messages, it must be deleted. To delete an application, create a new file with the following python code, and run it from any Gateway device (make sure the library files are on the same folder):
+3. If an application is not "clean", meaning it has lingering messages, it must be deleted. This cleaning process occurs whenever the ```xrepo_server.py``` code is ran. If you wish to manually delete an application in OM2M, create a new file with the following python code, and run it from any Gateway device (make sure the library files are on the same folder):
 
 * Remember to replace the value of the brokerAddress variable with the IP of your Server device where OM2M is running.
 
