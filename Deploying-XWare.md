@@ -130,9 +130,12 @@ Press Return to begin...
 ```
 deviceName	Flight	CSV
 gateway is active
+'Press Return to delete old OM2M data and continue.'
 ```
 
-4. In the Gateway, press Return while either the terminal or Thonny are active. The gateway will start sending messages to the server, which will begin to save them as .csv files.
+4. In the server, press Enter while either the terminal or Thonny are active to delete old OM2M data and continue. Then press Return in the gateway.
+
+* The gateway will start sending messages to the server, which will begin to save them as .csv files.
 
 * In the Gateway, you will see messages such as this (indicating that messages are being sent):
 
@@ -160,74 +163,4 @@ device_test	2.5258963108062744	2.5462687015533447
 * MQTT, Java, and OM2M were verified as per the instructions of each installation guide.
 * The brokerAddress variable was configured properly in the Gateway.
 * XWare Server is not trying to save .csv files to a location that it might not have rights to, like Program Files.
-* Always make sure that any message transfer process in OM2M is completed successfully by terminating XWare Gateway BEFORE XWare Server, and only terminating XWare Server after the last received message is processed into a .csv file. If a previous transfer was terminated prematurely, it will cause XRepo Server to not start. If this is the case, follow these instructions to clean any lingering OM2M data from previous transfers:
-
-<details><summary>Click to expand the details on cleaning up OM2M</summary>
-<p>
-
-===========================
-
-1. First, open ```http://127.0.0.1:8080/webpage``` in your web browser.
-
-2. Now, identify any applications (the items in the list) which might have unprocessed messages (messages sent by a Gateway but never read by XWare Server). For this, click on the potential culprit application, and then click on the "sampling" and "event" containers. If they do not contain sub-items, this application is clean. If they contain items, it means that a message was sent but never processed.
-
-3. If an application is not "clean", meaning it has lingering messages, it must be deleted. This cleaning process occurs whenever the ```xrepo_server.py``` code is ran. If you wish to manually delete an application in OM2M, create a new file with the following python code, and run it from any Gateway device (make sure the library files are on the same folder):
-
-* Remember to replace the value of the brokerAddress variable with the IP of your Server device where OM2M is running.
-
-```python
-# Functions adapted from jairoseros' work:
-# https://github.com
-# /SELF-Software-Evolution-Lab/Adaptive-Architecture-for-Transient-IoT-Systems
-
-# Import necessary packages
-import paho.mqtt.client as mqtt # MQTT
-import os # To create and manage directories
-import time # To time sending intervals
-
-# Import xware libraries
-from xware_lib_om2m import *
-import xware_globals
-
-#====================
-# USER PARAMETERS
-
-deviceName = 'SampleDevice'
-
-#====================
-# MQTT OM2M PARAMETERS
-
-# Message timers
-waitTime = 0.1
-retryWaitTime = 1
-maxWaitTime = 6
-
-# OM2M addresses
-authOM2M = 'admin:admin'
-to_app  = '/in-cse/in-name'
-topicReq = '/oneM2M/req/'+deviceName+'/in-cse/json'
-topicResp = '/oneM2M/resp/in-cse/'+deviceName+'/json'
-brokerAddress = '192.139.32.60' # Replace with your Server IP
-
-#====================
-# MQTT CONNECT TO OM2M
-client = mqtt.Client(deviceName, userdata = topicResp)
-client.on_message = onMessageMQTT
-client.on_connect = onConnectMQTT
-client.connect(brokerAddress)
-client.loop_start()
-
-#====================
-# SEND MESSAGE
-payload = deleteApplicationPayload(authOM2M,to_app+'/'+deviceName,'123456')
-sendAndWaitMQTT(client,topicReq,payload,waitTime,retryWaitTime,maxWaitTime)
-```
-
-* Make sure to replace the value of the ```deviceName``` variable with the name of the application you wish to delete.
-
-4. Repeat this process for all applications you wish to delete.
-
-===========================
-
-</p>
-</details>
+* Once a gateway is terminated, it might have issues reconnecting to the server. In this case it is better to  restart the server, then restart the gateway.
