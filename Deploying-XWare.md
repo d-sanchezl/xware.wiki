@@ -22,7 +22,9 @@ Once all requirements are set, you must download the XWare code. Note that not a
 ## Configuring XWare
 Now that all necessary dependencies and files are found on each device, you must configure some settings specific to your scenario:
 
-1. **Gateway**: the following parameters at the start of the ```xware_mqtt_gateway.py``` file on each Gateway should be changed:
+### Gateway
+
+The following parameters at the start of the ```xware_mqtt_gateway.py``` file on each Gateway should be changed:
 
 <details><summary>Click to expand parameter list</summary>
 <p>
@@ -50,7 +52,9 @@ Now that all necessary dependencies and files are found on each device, you must
 
 **Note:** you must pay special attention to the ```getValueFromSensor()``` function. This function is called to obtain data from the sensor or sensors. This function must be provided by the user. More details are available in the ```xware_mqtt_gateway.py``` file. If you wish to try XWare without a real sensor, you can find useful information in the Simulated Acquisition section of this page.
 
-2. **Server**: the following parameters at the start of the ```xware_server.py``` file on the Server should be changed:
+### Server
+
+The following parameters at the start of the ```xware_server.py``` file on the Server should be changed:
 
 <details><summary>Click to expand parameter list</summary>
 <p>
