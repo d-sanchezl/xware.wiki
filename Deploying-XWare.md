@@ -43,12 +43,12 @@ Now that all necessary dependencies and files are found on each device, you must
 
 * brokerAddress: the IP of the device where XWare Server is running. Failing to set this correctly will yield connection errors.
 
-* getValueFromSensor(): a function that is called to obtain data from the sensor or sensors. This must be provided by the user. More details are available in the ```xware_mqtt_gateway.py``` file.
-
 ===========================
 
 </p>
 </details>
+
+**Note:** ypu must pay special attention to the ```getValueFromSensor()``` function. This function is called to obtain data from the sensor or sensors. This function must be provided by the user. More details are available in the ```xware_mqtt_gateway.py``` file. If you wish to try XWare without a real sensor, you can find useful information in the Simulated Acquisition section of this page.
 
 2. **Server**: the following parameters at the start of the ```xware_server.py``` file on the Server should be changed:
 
