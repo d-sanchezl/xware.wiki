@@ -122,20 +122,21 @@ When performing a simulated acquisition, XWare Gateway will 'collect' data by re
 Selected sampling frequency is 900 Hz
 Selected sampling time is 2 s
 Selected sampling period is 6 s
+Make sure that XWare Server is active before starting!
 Press Return to begin...
 ```
 
-3. Execute the ```xware_server.py``` file in the Server, either through a terminal or via Thonny. If at least one Gateway is not running in the same network, you will get an error. You should get a block of text similar to this:
+3. Execute the ```xware_server.py``` file in the Server, either through a terminal or via Thonny. You should get a block of text similar to this:
 
 ```
 deviceName	Flight	CSV
 gateway is active
-'Press Return to delete old OM2M data and continue.'
+Press Return to delete old OM2M data and continue.
 ```
 
 4. In the server, press Enter while either the terminal or Thonny are active to delete old OM2M data and continue. Then press Return in the gateway.
 
-* The gateway will start sending messages to the server, which will begin to save them as .csv files.
+* The gateway will start sending messages to the server, which will begin to save them as .csv files. You can find examples of these csv files (for one and multiple sensors) in the examples folder of the repo.
 
 * In the Gateway, you will see messages such as this (indicating that messages are being sent):
 
