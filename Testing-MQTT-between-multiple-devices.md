@@ -17,7 +17,7 @@ mosquitto_sub -h [IPADRESS] -t "Test"
 
 * In the [IPADRESS] field, type the IP address of the device where the server is located. On Linux, verify this IP address by hovering your mouse cursor over the Networks icon in the top-right corner of the screen, or by typing ```ifconfig``` on a terminal. On Windows, use ```ipconfig``` on a different command prompt window.
 
-* If the device with the server is the local device, you can type ```localhost``` instead of the IP address.
+* If the device with the server is the local device, and this device is a Raspberry Pi, you can type ```localhost``` instead of the IP address. Windows requires the full IP, even if it is the IP of the machine itself.
 
 3. Publish a message to this topic from a different device, opening a command prompt/terminal there and typing:
 
@@ -42,10 +42,10 @@ mosquitto_pub -h [IPADRESS] -t "Test" -m "This message comes from another device
 
 # Bridging a VM and its host
 
-While running your Raspberry virtual machine, click on Player -> Manage -> Virtual Machine Settings. Then select Network Adapter, and choose the "Bridged" option. This will place your Virtual Machine on the same network as the host, meaning that the virtual Raspberry can interface with the host as if it was a physical device connected through WiFi or Ethernet.
+* For VMWare users: While running your Raspberry virtual machine, click on Player -> Manage -> Virtual Machine Settings. Then select Network Adapter, and choose the "Bridged" option. This will place your Virtual Machine on the same network as the host, meaning that the virtual Raspberry can interface with the host as if it was a physical device connected through WiFi or Ethernet.
 
 <p align="center"> <img src="img/vmware-bridged-network.png" width="50%" heigth="50%"> </p>
 
-You can find a guide on the also popular VirtualBox [here](https://www.nakivo.com/blog/virtualbox-network-setting-guide/) - simply select the "Bridged" option.
+* VirtualBox users: you can find a guide on the also popular VirtualBox [here](https://www.nakivo.com/blog/virtualbox-network-setting-guide/) - simply select the "Bridged" option.
 
 After this connection is established, follow the same steps as for two physical devices, found [above](#between-two-physical-devices).

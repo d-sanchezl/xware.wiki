@@ -4,7 +4,9 @@ Here you may find guides on using XWare, along with step-by-step guides on insta
 
 * If you do not require the full XWare (MQTT+OM2M) functionality, these guides will bring you to a point where you can write simple python code for MQTT communications between devices.
 
-* For a more robust communications solution, information on deploying XWare is also given.
+* For a more robust communications solution, information on deploying XWare to Gateway and Server devices is also given.
+
+<p align="center"> <img src="img/xware-physical-config.png" width="50%" heigth="50%"> </p>
 
 ## Requirements
 

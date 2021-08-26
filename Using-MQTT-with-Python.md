@@ -1,4 +1,4 @@
-Whether you want to write your own code for MQTT communication or if you wish to deploy XWare, Python and some specific libraries need to be installed. If you have already installed Python and the MQTT Python library, head to [the usage guide below](#using-mqtt-with.-python).
+Whether you want to write your own code for MQTT communication or if you wish to deploy XWare, Python and some specific libraries need to be installed. If you have already installed Python and the MQTT Python library, head to [the usage guide below](#using-mqtt-with-python).
 
 # Python on Linux
 
@@ -114,7 +114,7 @@ message = 'This message was sent from python!'
 client.publish(mqttTopic,message)
 ```
 
-You can test it by subscribing to the "PythonTest" topic in a command window, then copying this code into Thonny and running it:
+You can test it by subscribing to the "PythonTest" topic in a command window using the following command line code, then copying the previous code into Thonny and running it:
 
 ```
 mosquitto_sub -h localhost -t "PythonTest"
