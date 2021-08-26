@@ -1,6 +1,10 @@
+## Firewall considerations
+
+When installing MQTT, you might be asked to allow the *mosquitto* program to communicate past your firewall. *Make sure to allow mosquitto communication rights*, otherwise issues will come up. You may allow mosquitto to communicate only on *private* or only on *public* networks.
+
 # Installation
 
-Note: this MQTT for Windows guide was heavily based on [this guide](http://www.steves-internet-guide.com/install-mosquitto-broker/).
+This MQTT for Windows guide was heavily based on [this guide](http://www.steves-internet-guide.com/install-mosquitto-broker/).
 
 1. Head to [Mosquitto's downloads page](https://mosquitto.org/download/) and download the binary installer that suits your system - most likely the 64-bit build.
 

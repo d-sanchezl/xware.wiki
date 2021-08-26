@@ -1,3 +1,9 @@
+## Firewall considerations
+
+When installing OM2M, you might be asked to allow the *om2m* program to communicate past your firewall. *Make sure to allow om2m communication rights*, otherwise issues will come up. You may allow om2m to communicate only on *private* or only on *public* networks.
+
+# Installation
+
 At the time of writing, the pre-compiled versions of OM2M available on the OM2M website do not include the MQTT plugin. We will compile OM2M ourselves, which requires both Apache Maven and Git.
 
 1. First, download Apache Maven by entering their download page (https://maven.apache.org/download.cgi) and, under Files, downloading the "Binary zip archive". Use the link under the "Link" column:
@@ -138,7 +144,7 @@ C) In a browser window, open the URL ```http://127.0.0.1:8080/webpage```; this i
 
 # Verification
 
-The following verification involves a second machine (the gateway) sending a command to OM2M in the host machine, via MQTT communication protocols. 
+The following verification involves a second machine (the gateway) sending a command to OM2M in the host machine, via MQTT communication protocols.
 
 * Each step is marked as (Windows Server) or as (Gateway) to identify if the step involves this Windows machine in which OM2M was just installed or the secondary Gateway device - most likely a Raspberry.
 
@@ -156,11 +162,11 @@ Correct functioning of this verification means that your machines are ready to r
 
 <p align="center"> <img src="img/om2m-default-screen.png" width="50%" heigth="50%"> </p>
 
-4. **(Gateway)** Download the ```xware_lib_om2m.py``` and ```xware_globals.py``` python modules from the [libraries directory](../../tree/main/libraries) to a location of your choosing.
+4. **(Gateway)** Download all the python files from the **libraries** directory in the XWare repo to a location of your choosing.
 
 * As there is no "download" button for single files in GitHub, you may **A)** clone the entire XWare repo via Git, or **B)** copy the contents of each file, paste them into two separate .py files, and save these files with the exact filenames that they have in the repository. Save both files to a location of your choosing in the Gateway.
 
-5. **(Gateway)** On this same location, create a new python file with the following contents:
+5. **(Gateway)** On this same location, create a new python file with the following contents (it can have any name):
 
 ```python
 # Functions adapted from jairoseros' work:
@@ -217,7 +223,7 @@ payload = createApplicationPayload(authOM2M,to_app,'123456',F,t,T,valueConversio
 sendAndWaitMQTT(client,topicReq,payload,waitTime,retryWaitTime,maxWaitTime)
 ```
 
-6. **(Gateway)** On this file, find the ```brokerAddress``` variable (line 39) and replace it with the IP address of your Windows machine. 
+6. **(Gateway)** On this file, find the ```brokerAddress``` variable (line 39) and replace it with the IP address of your Windows machine.
 
 7. **(Gateway)** Run this python file. You should get no messages, but no python errors either.
 

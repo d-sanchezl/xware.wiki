@@ -13,7 +13,7 @@ Once all requirements are set, you must download the XWare code. Note that not a
 1. To download XWare, either use git commands to clone the entire ```xware``` repo, or use the code download button on the main page of the repo:
 <p align="center"> <img src="img/xware-manual-download.png" width="50%" heigth="50%"> </p>
 
-2. Among the downloaded files, you will find three folders: clients, libraries, and xrepo_integration. This last folder deals with the integration with XRepo, another open-source, PHM-related project [that can be found here.](https://github.com/SELF-Software-Evolution-Lab/StandardIoTDataManager).To use XWare only, we are interested in the **clients** and **libraries**.
+2. Among the downloaded files, you will find multiple folders. To use XWare only, we are interested in the **clients** and **libraries** folders.
 
 3. You must copy all the library files, plus the ```xware_mqtt_gateway.py``` client file, onto **a single folder** on each _Gaterway_ device.
 
@@ -37,15 +37,13 @@ Now that all necessary dependencies and files are found on each device, you must
 
 * valueConversion: multiplier to be applied to every incoming sensor value before being sent to the Server. This is useful when a sensor returns values in voltage that need to be converted to the final physical unit by using a known sensitivity. If you wish to capture sensor values as they are, set this to 1.
 
-* deviceTag: a label that identifies what sensor device is providing the incoming data. Useful if a single Raspberry has multiple instances of ```xware_mqtt_gateway.py``` running, one for each sensor. This label is assigned to each message and can be recovered by XRepo Server.
+* deviceTag: a label that identifies what sensor device is providing the incoming data (such as 'induction_motor'). This label is assigned to each message and can be recovered by XRepo Server.
 
-* sensorTag: a label that identifies what sensor value should be assigned to the incoming data. Useful if a single sensor provides multiple measurements (x, y, and z acceleration for example) and multiple instances of ```xware_mqtt_gateway.py``` are running, one for each measurement. This label is assigned to each message and can be recovered by XRepo Server.
-
-* deviceName: a label that identifies this Gateway device. Useful if multiple Gateway devices are connected to the same Server. This label is assigned to each message and can be recovered by XRepo Server.
+* sensorTag: a label that identifies the incoming data (such as 'x_acceleration'). This label is assigned to each message and can be recovered by XRepo Server. In cases where multiple sensors are connected to a single gateway, the sensorTag includes an identification for each sensor separated by commas (such as 'x_accel,y_accel,z_accel').
 
 * brokerAddress: the IP of the device where XWare Server is running. Failing to set this correctly will yield connection errors.
 
-* samplesLocation: the folder where the data files for a simulated data acquisition are found. This setting is unnecessary if using a real, physical sensor. More details on the [Simulated acquisition](#simulated-acquisition) section of this page.
+* getValueFromSensor(): a function that is called to obtain data from the sensor or sensors. This must be provided by the user. More details are available in the ```xware_mqtt_gateway.py``` file.
 
 ===========================
 
@@ -72,18 +70,14 @@ Now that all necessary dependencies and files are found on each device, you must
 </p>
 </details>
 
-3. **Gateway**: configure the data acquisition in the ```xware_mqtt_gateway.py``` file. Somewhere in the file, you will find the following line (feel free to use Ctrl+F to find it):
-
-```value = getValueFromTxt()```
-
-* This "getValueFromTxt()" function reads a single value from a txt file instead of obtaining a value from a sensor, to perform a simulated acquisition; more information on this on the [Simulated acquisition](#simulated-acquisition) section of this page.
-
-* If using a real, physical sensor, replace this line with whatever code is required to capture the current reading of the sensor and store it as a single value in the "value" variable. This function is called F times per second, so a frequency of 1000 will call this code block 1000 times and record 1000 values every second.
 
 # Simulated acquisition
+
 This section pertains to the use of a file with data values for data acquisition as opposed to using a real sensor. This can be useful in testing or proof-of-concept scenarios. If you will use a real sensor, feel free to skip this and go to the [next section](#executing-xware-gateway-and-xware-server).
 
-When performing a simulated acquisition, XWare Gateway will 'collect' data by reading a single line in a txt file or group of txt files every time the ```getValueFromTxt()``` function is called; meaning, F times per second. The following considerations apply:
+To try this simulated acquisition, use the ```xware_simulated_gateway.py``` file in the examples folder of the repo, instead of the ```xware_mqtt_gateway.py``` file.
+
+When performing a simulated acquisition, XWare Gateway will 'collect' data by reading a single line in a txt file or group of txt files every time the ```getValueFromSensor()``` function is called; meaning, F times per second. The following considerations apply:
 
 <details><summary>Click to expand the list of considerations for simulated acquisitions</summary>
 <p>
@@ -94,7 +88,7 @@ When performing a simulated acquisition, XWare Gateway will 'collect' data by re
 
 * The separation of files *does not* assure that they will be separated in the same way by the Server. Files are created in the server by ensuring that each message (and therefore, each resulting .csv file) carries F\*t values, regardless of how many values are found on each simulated acquisition .txt file. If you wish to ensure the equivalence of files between the simulated acquisition .txt files and the resulting .csv files, make sure that each .txt file contains **exactly** F\*t values.
 
-* These simulated acquisition .txt files must have a two-column structure (two numbers separated by a tab ```\t``` character on each line). The first number would belong to time, which is ignored by XRepo Gateway; XRepo Server dictates the timestamps of all incoming values to ensure the synchronization of time between all Gateways. The second number is the value that is read as a simulated sensor value. An example of a properly made simulated acquisition file follows:
+* These simulated acquisition .txt files must have a two-column structure (two numbers separated by a tab ```\t``` character on each line). The first number would belong to time, which is ignored by XRepo Gateway; XRepo Server dictates the timestamps of all incoming values to ensure the synchronization of time between all Gateways. The second number is the value that is read as a simulated sensor value. A full example of such a file is found in the examples folder of the repo. A short example of a properly made simulated acquisition file follows:
 
 ```
 0	0.029651

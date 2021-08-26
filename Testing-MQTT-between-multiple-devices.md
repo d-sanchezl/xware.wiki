@@ -31,11 +31,11 @@ mosquitto_pub -h [IPADRESS] -t "Test" -m "This message comes from another device
 
 ## Troubleshooting
 
+* **If the MQTT server is running on a Windows machine, make sure to allow the *mosquitto* program to communicate through your firewall.**
+
 * Make sure that MQTT pub/sub functionality works in a single device, by using the previous commands on two command windows inside a single device.
 
 * Make sure that both devices are connected to the same network (e.g. they are both connected to the same WiFi network).
-
-* If the MQTT server is active in a Windows machine, make sure to allow the *mosquitto* program to communicate through your firewall.
 
 * Try manually typing the local IP address in the Server device instead of using the "localhost" keyword.
 
