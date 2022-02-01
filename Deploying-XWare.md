@@ -31,11 +31,11 @@ The following parameters at the start of the ```xware_mqtt_gateway.py``` file on
 
 ===========================
 
-* F: sampling frequency you wish to capture data with. The XWare Gateway code will request a signal value from any sensor at this rate.
+* F: sampling frequency you wish to capture data with. The XWare Gateway code will request a signal value from any sensor at this rate. **As per the Nyquist–Shannon theorem, F should be _at least_ twice the value of the highest expected frequency of the analyzed signal.**
 
-* t: time length of each individual "sampling". With sampling, we refer to the set of data values that will be sent as a message block from the Gateway to the Server, to eventually become an individual .csv file.
+* t: time length of each individual "sampling". With sampling, we refer to the set of data values that will be sent as a message block from the Gateway to the Server, to eventually become an individual .csv file. **The value of t should be sufficiently long as to allow the proper calculation of the desired statistical features.**
 
-* T: time period between the samplings. If (for example) a sampling time length "t" had 2 seconds, and the time period "T" was 5 seconds, then XWare Gateway would spend 2 seconds capturing data and 3 seconds waiting for a total period of 5 seconds.
+* T: time period between the samplings. If (for example) a sampling time length "t" had 2 seconds, and the time period "T" was 5 seconds, then XWare Gateway would spend 2 seconds capturing data and 3 seconds waiting for a total period of 5 seconds. **A good rule to set T is: how often is the signal expected to change significantly? If a given variable is expected to change every few hours, a time period in the order of seconds is probably excessive.**
 
 * valueConversion: multiplier to be applied to every incoming sensor value before being sent to the Server. This is useful when a sensor returns values in voltage that need to be converted to the final physical unit by using a known sensitivity. If you wish to capture sensor values as they are, set this to 1.
 
@@ -65,9 +65,9 @@ The following parameters at the start of the ```xware_server.py``` file on the S
 
 * logLocation: the folder where data logs will be saved. These logs include ```timer.txt```, where the time taken for each sampling cycle from each Gateway device is recorded, and ```log.txt```, which holds all other log messages.
 
-* timePrecision: digits after the decimal point of "seconds" with which timestamps should be stored. Make sure that this is congruent with the sampling frequencies of the Gateways; if the Gateway with the highest sampling rate has ```F = 10000```, this time precision should be _at least_ of 1/10000 = 0.0001 -> 4 decimal digits.
+* timePrecision: digits after the decimal point of "seconds" with which timestamps should be stored. Make sure that this is congruent with the sampling frequencies of the Gateways; if the Gateway with the highest sampling rate has ```F = 10000```, this time precision should be _at least_ of 1/10000 = 0.0001 -> 4 decimal digits. The maximum value is 16 digits.
 
-* valuePrecision: digits after the decimal point of the sensor values with which values should be stored.
+* valuePrecision: digits after the decimal point of the sensor values with which values should be stored. The maximum value is 16 digits.
 
 ===========================
 
@@ -161,11 +161,14 @@ device_test	2.5258963108062744	2.5462687015533447
 
 5. As this process continues, verify that new files are appearing in the Server in the folder specified by ```csvLocation```.
 
-6. Congratulations! You have properly deployed XWare. If XWare does not function properly, consider verifying the following steps:
+6. Congratulations! You have properly deployed XWare.
 
 ## Troubleshooting
 
-* MQTT, Java, and OM2M were verified as per the instructions of each installation guide.
-* The brokerAddress variable was configured properly in the Gateway.
-* XWare Server is not trying to save .csv files to a location that it might not have rights to, like Program Files.
+If XWare does not function properly, consider verifying the following steps:
+
+* Verify the functionality of MQTT, Java, and OM2M as per the instructions of each installation guide.
+* Make sure that the brokerAddress variable was configured properly in the Gateway.
+* Verify that the XWare Server is not trying to save .csv files to a location that it might not have rights to, like Program Files.
+* If the IP address of the Server changes at any point, you will need to modify two files in the Gateway: a) change the ```brokerAddress``` variable in the ```xware_mqtt_gateway.py``` file, and b) change the ```org.eclipse.om2m.mqtt.ip``` value in the ```config.ini``` OM2M configuration file.
 * Once a gateway is terminated, it might have issues reconnecting to the server. In this case it is better to  restart the server, then restart the gateway.

@@ -140,7 +140,11 @@ C) In a browser window, open the URL ```http://127.0.0.1:8080/webpage```; this i
 <p align="center"> <img src="img/om2m-login.png" width="30%" heigth="30%"> </p>
 <p align="center"> <img src="img/om2m-default-screen.png" width="50%" heigth="50%"> </p>
 
-19. OM2M installation is complete. You may close any remaining command prompt windows.
+19. OM2M installation is complete. You may close any remaining command prompt windows. To perform the following verification and to use XWare, you will need to install the "requests" python library. To install thiss library, you may use the following command in the command prompt:
+
+```
+pip3 install requests
+```
 
 # Verification
 
